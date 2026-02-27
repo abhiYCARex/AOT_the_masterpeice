@@ -1,0 +1,3801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOT: The Final Masterpiece | By ABHI (KAKU)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #030303;
+            --secondary: #0a0a0a;
+            --accent: #d4af37;
+            --accent-light: #f4e5c2;
+            --text: #ffffff;
+            --text-muted: #888;
+            --scarf: #c41e3a;
+            --exp: #00ff88;
+            --love: #ff6b9d;
+            --wall: #8b7355;
+            --scout-green: #4a7c23;
+            --titan-red: #8b0000;
+            --royal-gold: #ffd700;
+            --ocean-blue: #00bfff;
+            --midnight-purple: #9370db;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Main Intro Screen - Fixed */
+        .master-intro {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .master-intro.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        /* Wall Structure */
+        .fortress-wall {
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(180deg, rgba(139,115,85,0.3) 0%, transparent 50%),
+                repeating-linear-gradient(90deg, 
+                    rgba(139,115,85,0.1) 0px, 
+                    rgba(139,115,85,0.1) 2px,
+                    transparent 2px,
+                    transparent 100px
+                ),
+                radial-gradient(circle at 50% 100%, rgba(212,175,55,0.1) 0%, transparent 70%);
+        }
+
+        .wall-bricks {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, 
+                    transparent, 
+                    transparent 48px, 
+                    rgba(139,115,85,0.3) 48px, 
+                    rgba(139,115,85,0.3) 50px
+                ),
+                repeating-linear-gradient(90deg, 
+                    transparent, 
+                    transparent 98px, 
+                    rgba(139,115,85,0.3) 98px, 
+                    rgba(139,115,85,0.3) 100px
+                );
+            animation: wallPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes wallPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Defense Border */
+        .defense-border {
+            position: absolute;
+            inset: 30px;
+            border: 4px solid var(--wall);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 50px rgba(139,115,85,0.5),
+                inset 0 0 50px rgba(139,115,85,0.2);
+            animation: defensePulse 2s ease-in-out infinite;
+        }
+
+        .defense-border::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 20px;
+            padding: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--scarf), var(--accent), var(--scout-green), var(--accent));
+            background-size: 400% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: defenseRotate 4s linear infinite;
+        }
+
+        @keyframes defenseRotate {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 400% 50%; }
+        }
+
+        @keyframes defensePulse {
+            0%, 100% { box-shadow: 0 0 50px rgba(139,115,85,0.5), inset 0 0 50px rgba(139,115,85,0.2); }
+            50% { box-shadow: 0 0 100px rgba(212,175,55,0.8), inset 0 0 80px rgba(212,175,55,0.3); }
+        }
+
+        /* Corner Defenses */
+        .corner-defense {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--accent);
+            animation: cornerGlow 2s ease-in-out infinite;
+        }
+
+        .corner-defense.top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; border-radius: 20px 0 0 0; }
+        .corner-defense.top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; border-radius: 0 20px 0 0; }
+        .corner-defense.bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; border-radius: 0 0 0 20px; }
+        .corner-defense.bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; border-radius: 0 0 20px 0; }
+
+        @keyframes cornerGlow {
+            0%, 100% { box-shadow: 0 0 20px var(--accent); }
+            50% { box-shadow: 0 0 40px var(--accent), 0 0 60px var(--scarf); }
+        }
+
+        /* Titan Presence */
+        .titan-presence {
+            position: absolute;
+            width: 400px;
+            height: 500px;
+            opacity: 0;
+            animation: titanBreath 6s ease-in-out infinite;
+        }
+
+        .titan-presence.left {
+            left: -150px;
+            top: 10%;
+            background: radial-gradient(ellipse at center, rgba(212,163,116,0.4) 0%, transparent 70%);
+            animation-delay: 0s;
+        }
+
+        .titan-presence.right {
+            right: -150px;
+            top: 30%;
+            background: radial-gradient(ellipse at center, rgba(212,163,116,0.4) 0%, transparent 70%);
+            animation-delay: 3s;
+        }
+
+        @keyframes titanBreath {
+            0%, 100% { opacity: 0; transform: scale(0.8) translateX(0); }
+            50% { opacity: 0.6; transform: scale(1.2) translateX(30px); }
+        }
+
+        /* Titan Hands */
+        .titan-hand-enhanced {
+            position: absolute;
+            width: 350px;
+            height: 450px;
+            filter: blur(3px);
+            animation: titanGrab 5s ease-in-out infinite;
+        }
+
+        .titan-hand-enhanced.left {
+            left: -120px;
+            top: 15%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23e8c4a0"/><stop offset="100%" style="stop-color:%23d4a574"/></linearGradient></defs><path d="M80,150 Q50,120 60,90 Q70,60 100,75 Q120,50 150,65 Q180,50 210,75 Q240,60 260,100 Q280,140 250,180 Q270,220 230,250 Q210,300 150,280 Q90,300 70,250 Q30,220 50,180 Z" fill="url(%23skin)" opacity="0.9"/><path d="M90,140 Q80,130 85,120 M110,130 Q100,120 105,110" stroke="%23b8956a" stroke-width="4" fill="none"/><circle cx="100" cy="100" r="8" fill="%23000" opacity="0.3"/></svg>') center/contain no-repeat;
+            transform-origin: bottom right;
+        }
+
+        .titan-hand-enhanced.right {
+            right: -120px;
+            top: 35%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="skin2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23e8c4a0"/><stop offset="100%" style="stop-color:%23d4a574"/></linearGradient></defs><path d="M220,150 Q250,120 240,90 Q230,60 200,75 Q180,50 150,65 Q120,50 90,75 Q60,60 40,100 Q20,140 50,180 Q30,220 70,250 Q90,300 150,280 Q210,300 230,250 Q270,220 250,180 Z" fill="url(%23skin2)" opacity="0.9"/><path d="M210,140 Q220,130 215,120 M190,130 Q200,120 195,110" stroke="%23d4a574" stroke-width="4" fill="none"/><circle cx="200" cy="100" r="8" fill="%23000" opacity="0.3"/></svg>') center/contain no-repeat;
+            transform-origin: bottom left;
+            transform: scaleX(-1);
+        }
+
+        @keyframes titanGrab {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 0.3; }
+            25% { transform: translateX(40px) rotate(-5deg) scale(1.1); opacity: 0.5; }
+            50% { transform: translateX(80px) rotate(0deg) scale(1.2); opacity: 0.7; }
+            75% { transform: translateX(40px) rotate(5deg) scale(1.1); opacity: 0.5; }
+        }
+
+        /* ODM Particles */
+        .odm-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .odm-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+            animation: particleFloat 8s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+
+        /* Steam Effects */
+        .steam-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .steam {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: steamRise 10s linear infinite;
+        }
+
+        @keyframes steamRise {
+            0% { transform: translateY(100%) scale(0.5); opacity: 0; }
+            20% { opacity: 0.3; }
+            80% { opacity: 0.3; }
+            100% { transform: translateY(-100%) scale(2); opacity: 0; }
+        }
+
+        /* Lightning */
+        .lightning {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(255,255,255,0) 100%);
+            animation: lightningFlash 4s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes lightningFlash {
+            0%, 90%, 100% { opacity: 0; }
+            92% { opacity: 0.8; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 0%, transparent 50%); }
+            94% { opacity: 0; }
+            96% { opacity: 0.6; background: radial-gradient(circle at 70% 70%, rgba(212,175,55,0.4) 0%, transparent 50%); }
+            98% { opacity: 0; }
+        }
+
+        /* Intro Content */
+        .intro-content-master {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px;
+            animation: contentFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes contentFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .emblem-container {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 50px;
+            position: relative;
+            animation: emblemRotate 20s linear infinite;
+        }
+
+        @keyframes emblemRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .emblem-glow {
+            position: absolute;
+            inset: -50px;
+            background: radial-gradient(circle, rgba(212,175,55,0.4) 0%, transparent 70%);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .emblem-inner {
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23ffd700"/><stop offset="50%" style="stop-color:%23d4af37"/><stop offset="100%" style="stop-color:%23b8941f"/></linearGradient></defs><circle cx="100" cy="100" r="90" fill="none" stroke="url(%23gold)" stroke-width="3" opacity="0.8"/><circle cx="100" cy="100" r="70" fill="none" stroke="url(%23gold)" stroke-width="2" opacity="0.6" stroke-dasharray="10,5"/><path d="M100,20 L110,80 L170,80 L120,115 L140,175 L100,140 L60,175 L80,115 L30,80 L90,80 Z" fill="url(%23gold)" opacity="0.9"/><circle cx="100" cy="100" r="15" fill="%23000"/></svg>') center/contain no-repeat;
+            filter: drop-shadow(0 0 50px var(--accent));
+            animation: innerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes innerPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 50px var(--accent)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 80px var(--accent)) drop-shadow(0 0 120px var(--scarf)); }
+        }
+
+        .intro-title-master {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            letter-spacing: 1em;
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px var(--accent);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { opacity: 0.8; letter-spacing: 0.8em; }
+            50% { opacity: 1; letter-spacing: 1em; text-shadow: 0 0 50px var(--accent), 0 0 100px var(--scarf); }
+        }
+
+        .intro-subtitle-master {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 50px;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            animation: subtitleShine 4s ease-in-out infinite;
+        }
+
+        @keyframes subtitleShine {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; text-shadow: 0 0 50px rgba(255,255,255,0.8); }
+        }
+
+        .enter-fortress-btn {
+            padding: 25px 80px;
+            background: linear-gradient(135deg, transparent, rgba(212,175,55,0.2), transparent);
+            border: 3px solid var(--accent);
+            color: var(--accent);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.4em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s;
+            border-radius: 50px;
+            text-transform: uppercase;
+            z-index: 100001;
+        }
+
+        .enter-fortress-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transition: left 0.6s;
+        }
+
+        .enter-fortress-btn:hover::before {
+            left: 100%;
+        }
+
+        .enter-fortress-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 0 60px var(--accent), 0 0 100px var(--scarf);
+            transform: scale(1.05);
+            letter-spacing: 0.5em;
+        }
+
+        /* Section Intro Overlay */
+        .section-intro {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .section-intro.active {
+            display: flex;
+            animation: sectionIntroIn 0.8s ease;
+        }
+
+        @keyframes sectionIntroIn {
+            0% { opacity: 0; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .section-intro.fade-out {
+            animation: sectionIntroOut 0.8s ease forwards;
+        }
+
+        @keyframes sectionIntroOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.8); filter: brightness(2); }
+        }
+
+        .section-intro-emblem {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 40px;
+            animation: introEmblemSpin 2s linear infinite;
+        }
+
+        @keyframes introEmblemSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .section-intro-text {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--accent);
+            letter-spacing: 0.5em;
+            text-align: center;
+        }
+
+        /* Navigation */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+            background: linear-gradient(to bottom, rgba(3,3,3,0.98), transparent);
+            backdrop-filter: blur(20px);
+            transform: translateY(-100%);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(212,175,55,0.1);
+        }
+
+        .main-nav.visible {
+            transform: translateY(0);
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 0.3em;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            padding: 12px 24px;
+            border-radius: 30px;
+            transition: all 0.4s;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent), var(--scarf));
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:hover::before, .nav-links a.active::before {
+            opacity: 1;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        .page.active {
+            display: block;
+            animation: pageEnter 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(50px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Home Page */
+        .home-hero-enhanced {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                radial-gradient(ellipse at center, #1a1a2e 0%, #030303 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.03"/></svg>');
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: heroParticleFloat 15s linear infinite;
+        }
+
+        @keyframes heroParticleFloat {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) translateX(200px); opacity: 0; }
+        }
+
+        .wall-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 250px;
+            background: linear-gradient(to top, rgba(139,115,85,0.4) 0%, transparent 100%);
+            clip-path: polygon(0% 100%, 5% 80%, 10% 100%, 15% 70%, 20% 100%, 25% 85%, 30% 100%, 35% 75%, 40% 100%, 45% 80%, 50% 100%, 55% 70%, 60% 100%, 65% 85%, 70% 100%, 75% 75%, 80% 100%, 85% 80%, 90% 100%, 95% 70%, 100% 100%);
+            animation: wallBreath 8s ease-in-out infinite;
+        }
+
+        @keyframes wallBreath {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 0.6; transform: scaleY(1.05); }
+        }
+
+        .odm-trails {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .odm-trail {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: trailMove 3s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes trailMove {
+            0% { transform: translateX(-100px) rotate(45deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateX(calc(100vw + 100px)) rotate(45deg); opacity: 0; }
+        }
+
+        .hero-content-enhanced {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 40px;
+        }
+
+        .hero-emblem-enhanced {
+            width: 400px;
+            height: 400px;
+            margin: 0 auto 40px;
+            position: relative;
+            animation: heroEmblemFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes heroEmblemFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-15px) rotate(2deg) scale(1.02); }
+            50% { transform: translateY(-25px) rotate(0deg) scale(1.05); }
+            75% { transform: translateY(-15px) rotate(-2deg) scale(1.02); }
+        }
+
+        .hero-emblem-enhanced img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 60px rgba(212,175,55,0.6));
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title-enhanced {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-style: italic;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 30%, var(--scarf) 60%, var(--accent) 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            animation: titleGradient 5s ease infinite;
+            text-shadow: 0 0 60px rgba(212,175,55,0.3);
+            letter-spacing: -0.02em;
+        }
+
+        @keyframes titleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-subtitle-enhanced {
+            font-size: 1.3rem;
+            letter-spacing: 0.8em;
+            color: var(--accent);
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            animation: subtitlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes subtitlePulse {
+            0%, 100% { opacity: 0.6; letter-spacing: 0.8em; }
+            50% { opacity: 1; letter-spacing: 0.9em; text-shadow: 0 0 30px var(--accent); }
+        }
+
+        .hero-buttons-enhanced {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn-enhanced {
+            padding: 22px 55px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .hero-btn-enhanced.primary {
+            background: linear-gradient(135deg, var(--accent), #b8941f);
+            color: var(--primary);
+            box-shadow: 0 10px 40px rgba(212,175,55,0.4);
+        }
+
+        .hero-btn-enhanced.secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-btn-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .hero-btn-enhanced:hover::before {
+            left: 100%;
+        }
+
+        .hero-btn-enhanced:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(212,175,55,0.5);
+        }
+
+        .hero-btn-enhanced.primary:hover {
+            box-shadow: 0 30px 60px rgba(212,175,55,0.6), 0 0 100px rgba(212,175,55,0.3);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            padding: 100px 20px 80px;
+            position: relative;
+        }
+
+        .section-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--accent);
+            letter-spacing: 0.5em;
+            margin-bottom: 20px;
+            display: block;
+            text-transform: uppercase;
+            animation: numberGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes numberGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; text-shadow: 0 0 20px var(--accent); }
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+        }
+
+        /* Characters Grid */
+        .characters-grid-enhanced {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 0 50px 120px;
+            max-width: 2000px;
+            margin: 0 auto;
+        }
+
+        .character-card-enhanced {
+            position: relative;
+            height: 480px;
+            border-radius: 25px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            background: var(--secondary);
+        }
+
+        .character-card-enhanced::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212,175,55,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 2;
+        }
+
+        .character-card-enhanced:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 
+                0 40px 80px rgba(0,0,0,0.6), 
+                0 0 120px rgba(212,175,55,0.25),
+                inset 0 0 60px rgba(212,175,55,0.1);
+        }
+
+        .character-card-enhanced:hover::before {
+            opacity: 1;
+        }
+
+        .character-image-enhanced {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center top;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .character-card-enhanced:hover .character-image-enhanced {
+            transform: scale(1.2) translateY(-20px);
+            filter: brightness(1.1);
+        }
+
+        .character-overlay-enhanced {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.6) 40%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 35px;
+            z-index: 3;
+        }
+
+        .character-faction {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            background: rgba(212,175,55,0.2);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            text-transform: uppercase;
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        .character-card-enhanced:hover .character-faction {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .character-name-enhanced {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--text);
+            margin-bottom: 10px;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .character-role-enhanced {
+            color: var(--accent);
+            font-size: 0.95rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s 0.1s;
+        }
+
+        .character-quote-preview {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .discover-btn-enhanced {
+            padding: 15px 35px;
+            background: var(--accent);
+            border: none;
+            color: var(--primary);
+            font-family: 'Cinzel', serif;
+            border-radius: 30px;
+            cursor: pointer;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discover-btn-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .discover-btn-enhanced:hover::before {
+            left: 100%;
+        }
+
+        .character-card-enhanced:hover .character-name-enhanced,
+        .character-card-enhanced:hover .character-role-enhanced,
+        .character-card-enhanced:hover .character-quote-preview,
+        .character-card-enhanced:hover .discover-btn-enhanced {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Modal */
+        .modal-overlay-enhanced {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.98);
+            z-index: 200000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+        }
+
+        .modal-overlay-enhanced.active {
+            display: flex;
+            animation: modalFadeIn 0.5s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .character-modal-enhanced {
+            background: linear-gradient(135deg, var(--secondary), #0f0f0f);
+            border: 3px solid var(--accent);
+            border-radius: 40px;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 95vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 100px rgba(212,175,55,0.3);
+        }
+
+        @keyframes modalSlideUp {
+            from { transform: translateY(100px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .modal-close-enhanced {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close-enhanced:hover {
+            background: var(--scarf);
+            border-color: var(--scarf);
+            color: var(--text);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 0 30px var(--scarf);
+        }
+
+        .modal-content-enhanced {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+        }
+
+        .modal-image-section {
+            position: relative;
+            height: 100%;
+            min-height: 700px;
+            overflow: hidden;
+        }
+
+        .modal-image-enhanced {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .modal-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 0%, rgba(10,10,10,0.9) 100%);
+        }
+
+        .modal-faction-badge {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            padding: 15px 30px;
+            background: rgba(212,175,55,0.2);
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            font-family: 'Cinzel', serif;
+            color: var(--accent);
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-info-enhanced {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-header {
+            margin-bottom: 30px;
+        }
+
+        .modal-name {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            line-height: 1.1;
+            text-shadow: 0 0 30px rgba(212,175,55,0.3);
+        }
+
+        .modal-role {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .modal-titan {
+            display: inline-block;
+            padding: 10px 25px;
+            background: rgba(196,30,58,0.2);
+            border: 1px solid var(--scarf);
+            color: var(--scarf);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            margin-top: 15px;
+        }
+
+        .modal-bio {
+            color: var(--text-muted);
+            line-height: 2.2;
+            margin-bottom: 35px;
+            font-size: 1.15rem;
+        }
+
+        .modal-quote-box {
+            background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+            border-left: 5px solid var(--accent);
+            padding: 35px;
+            margin-bottom: 40px;
+            border-radius: 0 20px 20px 0;
+            position: relative;
+        }
+
+        .modal-quote-box::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .modal-quote-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--text);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal-stats-enhanced {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item-enhanced {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.4s;
+        }
+
+        .stat-item-enhanced:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stat-item-enhanced:hover {
+            background: rgba(212,175,55,0.1);
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .stat-label-enhanced {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .stat-value-enhanced {
+            font-family: 'Cinzel', serif;
+            color: var(--accent);
+            font-size: 1.6rem;
+            text-shadow: 0 0 20px rgba(212,175,55,0.3);
+        }
+
+        /* Timeline */
+        .timeline-container-enhanced {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 60px 120px;
+        }
+
+        .timeline-enhanced {
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, 
+                var(--accent) 0%, 
+                var(--scarf) 25%, 
+                var(--scout-green) 50%, 
+                var(--titan-red) 75%, 
+                var(--accent) 100%
+            );
+            transform: translateX(-50%);
+            box-shadow: 0 0 30px rgba(212,175,55,0.5);
+        }
+
+        .timeline-progress {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 4px;
+            height: 0%;
+            background: var(--accent);
+            transform: translateX(-50%);
+            box-shadow: 0 0 30px var(--accent);
+            transition: height 0.5s;
+        }
+
+        .timeline-item-enhanced {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 100px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s;
+        }
+
+        .timeline-item-enhanced.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item-enhanced:nth-child(even) .timeline-content-enhanced {
+            order: 2;
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 30px var(--accent);
+            z-index: 10;
+            transition: all 0.4s;
+        }
+
+        .timeline-item-enhanced:hover .timeline-node {
+            transform: translateX(-50%) scale(1.3);
+            background: var(--accent);
+            box-shadow: 0 0 50px var(--accent), 0 0 100px var(--scarf);
+        }
+
+        .timeline-year-enhanced {
+            position: absolute;
+            left: 50%;
+            top: -50px;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            background: var(--primary);
+            padding: 10px 30px;
+            border-radius: 30px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 30px rgba(212,175,55,0.3);
+            z-index: 11;
+        }
+
+        .timeline-image-enhanced {
+            height: 400px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.5s;
+        }
+
+        .timeline-item-enhanced:hover .timeline-image-enhanced {
+            border-color: var(--accent);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(212,175,55,0.2);
+        }
+
+        .timeline-image-enhanced img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .timeline-item-enhanced:hover .timeline-image-enhanced img {
+            transform: scale(1.15);
+        }
+
+        .timeline-content-enhanced {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .timeline-content-enhanced h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(212,175,55,0.2);
+        }
+
+        .timeline-content-enhanced p {
+            color: var(--text-muted);
+            line-height: 2.2;
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+
+        .timeline-impact {
+            padding: 20px 25px;
+            background: rgba(196,30,58,0.1);
+            border-left: 4px solid var(--scarf);
+            border-radius: 0 15px 15px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--love);
+        }
+
+        /* Quiz */
+        .quiz-container-enhanced {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .quiz-header-enhanced {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .quiz-stats-enhanced {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box-enhanced {
+            background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(212,175,55,0.05));
+            border: 2px solid var(--accent);
+            padding: 30px 50px;
+            border-radius: 25px;
+            text-align: center;
+            min-width: 180px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-box-enhanced:hover::before {
+            left: 100%;
+        }
+
+        .stat-box-enhanced:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(212,175,55,0.3);
+        }
+
+        .stat-label-enhanced {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.2em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .stat-value-enhanced {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(212,175,55,0.3);
+        }
+
+        .exp-value-enhanced {
+            color: var(--exp);
+            text-shadow: 0 0 30px var(--exp);
+        }
+
+        .streak-value-enhanced {
+            color: var(--love);
+            text-shadow: 0 0 30px var(--love);
+        }
+
+        /* Quiz Themes */
+        .quiz-card-enhanced {
+            border-radius: 40px;
+            padding: 60px;
+            margin-bottom: 50px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid;
+        }
+
+        .quiz-card-enhanced::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            pointer-events: none;
+            transition: all 0.5s;
+        }
+
+        .quiz-theme-default {
+            background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(196,30,58,0.08));
+            border-color: var(--accent);
+            box-shadow: 0 0 60px rgba(212,175,55,0.2);
+        }
+
+        .quiz-theme-scout {
+            background: linear-gradient(135deg, rgba(45,80,22,0.4), rgba(26,48,9,0.3));
+            border-color: var(--scout-green);
+            box-shadow: 0 0 80px rgba(74,124,35,0.4);
+        }
+
+        .quiz-theme-scout::before {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(74,124,35,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(74,124,35,0.3) 0%, transparent 50%);
+            animation: wingsFlap 4s ease-in-out infinite;
+        }
+
+        @keyframes wingsFlap {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .quiz-theme-scout .question-text-enhanced { color: #8fbc8f; }
+        .quiz-theme-scout .option-btn-enhanced { 
+            border-color: rgba(74,124,35,0.5); 
+            background: rgba(45,80,22,0.2);
+        }
+        .quiz-theme-scout .option-btn-enhanced:hover { 
+            background: rgba(74,124,35,0.4); 
+            border-color: var(--scout-green);
+            box-shadow: 0 0 30px rgba(74,124,35,0.3);
+        }
+
+        .quiz-theme-titan {
+            background: linear-gradient(135deg, rgba(139,0,0,0.4), rgba(74,0,0,0.3));
+            border-color: var(--titan-red);
+            box-shadow: 0 0 80px rgba(139,0,0,0.4);
+        }
+
+        .quiz-theme-titan::before {
+            background: radial-gradient(circle at 50% 50%, rgba(255,0,0,0.2) 0%, transparent 70%);
+            animation: titanSteam 3s ease-in-out infinite;
+        }
+
+        @keyframes titanSteam {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        .quiz-theme-titan .question-text-enhanced { color: #ff6b6b; }
+        .quiz-theme-titan .option-btn-enhanced { 
+            border-color: rgba(139,0,0,0.5); 
+            background: rgba(139,0,0,0.2);
+        }
+        .quiz-theme-titan .option-btn-enhanced:hover { 
+            background: rgba(139,0,0,0.4); 
+            border-color: var(--titan-red);
+            box-shadow: 0 0 30px rgba(139,0,0,0.3);
+        }
+
+        .quiz-theme-royal {
+            background: linear-gradient(135deg, rgba(212,175,55,0.4), rgba(139,115,85,0.3));
+            border-color: var(--royal-gold);
+            box-shadow: 0 0 80px rgba(255,215,0,0.4);
+        }
+
+        .quiz-theme-royal::before {
+            background: 
+                conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255,215,0,0.2) 60deg, transparent 120deg),
+                conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgba(255,215,0,0.2) 60deg, transparent 120deg);
+            animation: crownRotate 10s linear infinite;
+        }
+
+        @keyframes crownRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .quiz-theme-royal .question-text-enhanced { color: #ffd700; }
+        .quiz-theme-royal .option-btn-enhanced { 
+            border-color: rgba(255,215,0,0.5); 
+            background: rgba(212,175,55,0.2);
+        }
+        .quiz-theme-royal .option-btn-enhanced:hover { 
+            background: rgba(255,215,0,0.2); 
+            border-color: var(--royal-gold);
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+        }
+
+        .quiz-theme-ocean {
+            background: linear-gradient(135deg, rgba(0,105,148,0.4), rgba(0,61,92,0.3));
+            border-color: var(--ocean-blue);
+            box-shadow: 0 0 80px rgba(0,191,255,0.4);
+        }
+
+        .quiz-theme-ocean::before {
+            background: 
+                linear-gradient(90deg, transparent, rgba(0,191,255,0.2), transparent);
+            animation: waveMove 3s linear infinite;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .quiz-theme-ocean .question-text-enhanced { color: #87ceeb; }
+        .quiz-theme-ocean .option-btn-enhanced { 
+            border-color: rgba(0,191,255,0.5); 
+            background: rgba(0,105,148,0.2);
+        }
+        .quiz-theme-ocean .option-btn-enhanced:hover { 
+            background: rgba(0,191,255,0.2); 
+            border-color: var(--ocean-blue);
+            box-shadow: 0 0 30px rgba(0,191,255,0.3);
+        }
+
+        .quiz-theme-midnight {
+            background: linear-gradient(135deg, rgba(25,25,112,0.5), rgba(10,10,46,0.4));
+            border-color: var(--midnight-purple);
+            box-shadow: 0 0 80px rgba(147,112,219,0.4);
+        }
+
+        .quiz-theme-midnight::before {
+            background: radial-gradient(circle at 30% 30%, rgba(147,112,219,0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(147,112,219,0.3) 0%, transparent 50%);
+            animation: starsTwinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes starsTwinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .quiz-theme-midnight .question-text-enhanced { color: #e6e6fa; }
+        .quiz-theme-midnight .option-btn-enhanced { 
+            border-color: rgba(147,112,219,0.5); 
+            background: rgba(25,25,112,0.3);
+        }
+        .quiz-theme-midnight .option-btn-enhanced:hover { 
+            background: rgba(147,112,219,0.3); 
+            border-color: var(--midnight-purple);
+            box-shadow: 0 0 30px rgba(147,112,219,0.3);
+        }
+
+        .question-number-enhanced {
+            font-family: 'Cinzel', serif;
+            color: var(--accent);
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .question-text-enhanced {
+            font-size: 1.6rem;
+            margin-bottom: 45px;
+            line-height: 1.6;
+            font-weight: 500;
+            transition: color 0.5s;
+        }
+
+        .options-grid-enhanced {
+            display: grid;
+            gap: 20px;
+        }
+
+        .option-btn-enhanced {
+            padding: 28px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: var(--text);
+            font-size: 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .option-btn-enhanced::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            transition: width 0.4s;
+            z-index: 0;
+        }
+
+        .option-btn-enhanced span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .option-btn-enhanced:hover .option-letter {
+            background: var(--accent);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .option-btn-enhanced:hover {
+            transform: translateX(15px);
+            border-color: var(--accent);
+        }
+
+        .option-btn-enhanced.correct {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: var(--exp);
+            animation: correctPulseEnhanced 0.6s;
+        }
+
+        .option-btn-enhanced.correct::before {
+            background: rgba(0, 255, 136, 0.3);
+            width: 100%;
+        }
+
+        .option-btn-enhanced.wrong {
+            background: rgba(196, 30, 58, 0.2);
+            border-color: var(--scarf);
+            animation: shakeEnhanced 0.6s;
+        }
+
+        @keyframes correctPulseEnhanced {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); box-shadow: 0 0 40px var(--exp); }
+        }
+
+        @keyframes shakeEnhanced {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-15px); }
+            40% { transform: translateX(15px); }
+            60% { transform: translateX(-10px); }
+            80% { transform: translateX(10px); }
+        }
+
+        .result-message-enhanced {
+            text-align: center;
+            padding: 50px;
+            border-radius: 25px;
+            margin-top: 40px;
+            display: none;
+            animation: resultPop 0.5s;
+        }
+
+        @keyframes resultPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-message-enhanced.show {
+            display: block;
+        }
+
+        .result-message-enhanced.correct {
+            background: rgba(0, 255, 136, 0.15);
+            border: 3px solid var(--exp);
+            box-shadow: 0 0 40px rgba(0,255,136,0.2);
+        }
+
+        .result-message-enhanced.wrong {
+            background: rgba(255, 107, 157, 0.15);
+            border: 3px solid var(--love);
+            box-shadow: 0 0 40px rgba(255,107,157,0.2);
+        }
+
+        .result-title-enhanced {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .result-message-enhanced.correct .result-title-enhanced {
+            color: var(--exp);
+            text-shadow: 0 0 20px var(--exp);
+        }
+
+        .result-message-enhanced.wrong .result-title-enhanced {
+            color: var(--love);
+            text-shadow: 0 0 20px var(--love);
+        }
+
+        .exp-gained-enhanced {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Theme Shop */
+        .theme-shop-enhanced {
+            margin-top: 60px;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border-radius: 35px;
+            border: 2px solid rgba(212,175,55,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-shop-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .theme-shop-enhanced h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent);
+            margin-bottom: 40px;
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .themes-grid-enhanced {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .theme-item-enhanced {
+            padding: 35px 20px;
+            border-radius: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .theme-item-enhanced:hover {
+            transform: translateY(-15px) scale(1.08) rotateX(10deg);
+        }
+
+        .theme-item-enhanced.owned {
+            border-color: var(--exp);
+            box-shadow: 0 0 30px rgba(0,255,136,0.3);
+        }
+
+        .theme-item-enhanced.owned::after {
+            content: '✓ OWNED';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            color: var(--exp);
+            background: rgba(0,0,0,0.6);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        .theme-item-enhanced.active {
+            box-shadow: 0 0 50px currentColor;
+            border-color: currentColor;
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .theme-item-enhanced.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .theme-item-enhanced.locked::after {
+            content: '🔒 LOCKED';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.6);
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+
+        .theme-preview {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-name-enhanced {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .theme-price-enhanced {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-family: 'Cinzel', serif;
+        }
+
+        .theme-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        /* Love Story */
+        .love-hero-enhanced {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .love-bg-enhanced {
+            position: absolute;
+            inset: 0;
+            background: url('https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg') center/cover no-repeat;
+            filter: brightness(0.25) saturate(0.8);
+            animation: loveBgZoom 30s infinite alternate;
+        }
+
+        @keyframes loveBgZoom {
+            from { transform: scale(1) rotate(0deg); }
+            to { transform: scale(1.2) rotate(2deg); }
+        }
+
+        .love-overlay-enhanced {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(196,30,58,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(212,175,55,0.1) 0%, transparent 50%),
+                linear-gradient(to bottom, transparent 0%, rgba(3,3,3,0.9) 100%);
+        }
+
+        /* REAL HAND IMAGE SECTION */
+        .hands-section-enhanced {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px;
+            perspective: 1000px;
+        }
+
+        .hands-container-enhanced {
+            position: relative;
+            width: 700px;
+            height: 500px;
+            margin: 0 auto 60px;
+            transform-style: preserve-3d;
+        }
+
+        /* Real Hand Image */
+        .real-hands-image {
+            position: absolute;
+            inset: 0;
+            background: url('https://kimi-web-img.moonshot.cn/img/static0.gamerantimages.com/61a7b652fa1ffe3f0cb4f6e5cddd039378d95592.jpg') center/contain no-repeat;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 40px rgba(255,107,157,0.6));
+            z-index: 10;
+        }
+
+        .hands-container-enhanced.show-real .real-hands-image {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Animated Meeting Hands Overlay */
+        .hand-emotional {
+            position: absolute;
+            width: 280px;
+            height: 380px;
+            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+            z-index: 5;
+        }
+
+        .hand-emotional.left {
+            left: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><defs><linearGradient id="skinLeft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23f5e6d3"/><stop offset="100%" style="stop-color:%23e8c4a0"/></linearGradient><filter id="glowLeft"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M50,180 Q20,140 40,100 Q60,60 100,80 Q130,50 160,90 Q190,70 210,110 Q230,150 200,190 Q220,230 180,260 Q150,310 100,290 Q50,310 40,260 Q10,230 30,190 Z" fill="url(%23skinLeft)" filter="url(%23glowLeft)"/><path d="M60,170 Q50,150 55,130" stroke="%23d4a574" stroke-width="3" fill="none" opacity="0.6"/><path d="M80,160 Q70,140 75,120" stroke="%23d4a574" stroke-width="3" fill="none" opacity="0.6"/><circle cx="70" cy="110" r="10" fill="%23000" opacity="0.2"/></svg>') center/contain no-repeat;
+            transform: translateX(-100px) rotate(-25deg) translateZ(-50px);
+            opacity: 0.7;
+        }
+
+        .hand-emotional.right {
+            right: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><defs><linearGradient id="skinRight" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23f5e6d3"/><stop offset="100%" style="stop-color:%23e8c4a0"/></linearGradient><filter id="glowRight"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M200,180 Q230,140 210,100 Q190,60 150,80 Q120,50 90,90 Q60,70 40,110 Q20,150 50,190 Q30,230 70,260 Q100,310 150,290 Q200,310 210,260 Q240,230 220,190 Z" fill="url(%23skinRight)" filter="url(%23glowRight)"/><path d="M190,170 Q200,150 195,130" stroke="%23d4a574" stroke-width="3" fill="none" opacity="0.6"/><path d="M170,160 Q180,140 175,120" stroke="%23d4a574" stroke-width="3" fill="none" opacity="0.6"/><circle cx="180" cy="110" r="10" fill="%23000" opacity="0.2"/></svg>') center/contain no-repeat;
+            transform: translateX(100px) rotate(25deg) translateZ(-50px);
+            opacity: 0.7;
+        }
+
+        /* Animation States */
+        .hands-container-enhanced.yearning .hand-emotional.left {
+            transform: translateX(50px) rotate(-15deg) translateZ(0px);
+            opacity: 0.8;
+        }
+
+        .hands-container-enhanced.yearning .hand-emotional.right {
+            transform: translateX(-50px) rotate(15deg) translateZ(0px);
+            opacity: 0.8;
+        }
+
+        .hands-container-enhanced.reaching .hand-emotional.left {
+            transform: translateX(120px) rotate(-8deg) translateZ(30px);
+            opacity: 0.9;
+        }
+
+        .hands-container-enhanced.reaching .hand-emotional.right {
+            transform: translateX(-120px) rotate(8deg) translateZ(30px);
+            opacity: 0.9;
+        }
+
+        .hands-container-enhanced.almost .hand-emotional.left {
+            transform: translateX(160px) rotate(-3deg) translateZ(60px);
+            opacity: 0.95;
+        }
+
+        .hands-container-enhanced.almost .hand-emotional.right {
+            transform: translateX(-160px) rotate(3deg) translateZ(60px);
+            opacity: 0.95;
+        }
+
+        .hands-container-enhanced.touching .hand-emotional.left {
+            transform: translateX(175px) rotate(0deg) translateZ(100px);
+            opacity: 0;
+        }
+
+        .hands-container-enhanced.touching .hand-emotional.right {
+            transform: translateX(-175px) rotate(0deg) translateZ(100px);
+            opacity: 0;
+        }
+
+        .connection-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--love), transparent);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: all 2s;
+            box-shadow: 0 0 30px var(--love);
+        }
+
+        .hands-container-enhanced.almost .connection-line,
+        .hands-container-enhanced.touching .connection-line {
+            width: 250px;
+            opacity: 0.8;
+        }
+
+        .hands-container-enhanced.touching .connection-line {
+            width: 150px;
+            opacity: 1;
+            box-shadow: 0 0 50px var(--love), 0 0 100px var(--scarf);
+        }
+
+        .love-title-enhanced {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-style: italic;
+            color: var(--love);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.5s;
+            text-shadow: 0 0 40px rgba(255,107,157,0.5);
+        }
+
+        .love-title-enhanced.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .love-subtitle-enhanced {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 2;
+            opacity: 0;
+            transition: all 1.5s 0.5s;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+        }
+
+        .love-subtitle-enhanced.visible {
+            opacity: 1;
+        }
+
+        /* Dedication Quote Section */
+        .dedication-section {
+            background: linear-gradient(135deg, rgba(196,30,58,0.1), rgba(212,175,55,0.05));
+            border-top: 3px solid var(--scarf);
+            border-bottom: 3px solid var(--accent);
+            padding: 100px 40px;
+            margin: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dedication-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50%" y="50%" font-size="80" fill="rgba(212,175,55,0.03)" text-anchor="middle" dominant-baseline="middle">❤</text></svg>');
+            background-size: 100px;
+            animation: heartFloat 20s linear infinite;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .dedication-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dedication-label {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--accent);
+            letter-spacing: 0.5em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .dedication-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .dedication-author {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--love);
+            letter-spacing: 0.2em;
+        }
+
+        .dedication-author span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        /* Story Sections */
+        .love-story-content-enhanced {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 50px;
+        }
+
+        .story-section-enhanced {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 150px;
+            align-items: center;
+            position: relative;
+        }
+
+        .story-section-enhanced:nth-child(even) {
+            direction: rtl;
+        }
+
+        .story-section-enhanced:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .story-image-enhanced {
+            height: 550px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            position: relative;
+            border: 3px solid transparent;
+            transition: all 0.6s;
+        }
+
+        .story-section-enhanced:hover .story-image-enhanced {
+            border-color: var(--love);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.7), 0 0 60px rgba(255,107,157,0.2);
+            transform: translateY(-10px);
+        }
+
+        .story-image-enhanced img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s;
+        }
+
+        .story-section-enhanced:hover .story-image-enhanced img {
+            transform: scale(1.15);
+        }
+
+        .story-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(196,30,58,0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .story-section-enhanced:hover .story-image-overlay {
+            opacity: 1;
+        }
+
+        .story-text-enhanced {
+            padding: 20px;
+        }
+
+        .story-text-enhanced h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .story-text-enhanced h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--love);
+            transition: width 0.4s;
+        }
+
+        .story-section-enhanced:hover .story-text-enhanced h3::after {
+            width: 100%;
+        }
+
+        .story-text-enhanced p {
+            color: var(--text-muted);
+            line-height: 2.2;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .quote-highlight-enhanced {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            color: var(--love);
+            border-left: 4px solid var(--love);
+            padding-left: 30px;
+            margin: 40px 0;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255,107,157,0.2);
+        }
+
+        .quote-highlight-enhanced::before {
+            content: '"';
+            position: absolute;
+            left: 5px;
+            top: -20px;
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .story-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .story-tag {
+            padding: 10px 20px;
+            background: rgba(196,30,58,0.1);
+            border: 1px solid rgba(196,30,58,0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--love);
+            letter-spacing: 0.1em;
+        }
+
+        /* Footer */
+        .main-footer-enhanced {
+            background: linear-gradient(to top, var(--secondary), transparent);
+            padding: 80px 50px 40px;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            position: relative;
+        }
+
+        .main-footer-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .footer-content-enhanced {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand-enhanced h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-brand-enhanced p {
+            color: var(--text-muted);
+            line-height: 2;
+            max-width: 450px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links-enhanced h4 {
+            color: var(--accent);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links-enhanced ul {
+            list-style: none;
+        }
+
+        .footer-links-enhanced li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links-enhanced a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+        }
+
+        .footer-links-enhanced a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .footer-links-enhanced a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-links-enhanced a:hover::after {
+            width: 100%;
+        }
+
+        .footer-bottom-enhanced {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .modal-content-enhanced {
+                grid-template-columns: 1fr;
+            }
+            .modal-image-section {
+                min-height: 400px;
+            }
+            .footer-content-enhanced {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hands-container-enhanced {
+                width: 500px;
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .timeline-item-enhanced {
+                grid-template-columns: 1fr;
+            }
+            .timeline-line {
+                left: 20px;
+            }
+            .timeline-node {
+                left: 20px;
+            }
+            .timeline-year-enhanced {
+                left: 20px;
+                transform: translateX(0);
+            }
+            .story-section-enhanced {
+                grid-template-columns: 1fr;
+            }
+            .hands-container-enhanced {
+                width: 350px;
+                height: 250px;
+            }
+            .hand-emotional {
+                width: 150px;
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .characters-grid-enhanced {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+            .quiz-card-enhanced {
+                padding: 30px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .footer-content-enhanced {
+                grid-template-columns: 1fr;
+            }
+            .dedication-quote {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in-enhanced {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s;
+        }
+
+        .fade-in-enhanced.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--scarf);
+        }
+    </style>
+</head>
+<body>
+    <!-- Master Intro Screen - Fixed -->
+    <div class="master-intro" id="masterIntro">
+        <div class="fortress-wall"></div>
+        <div class="wall-bricks"></div>
+        <div class="defense-border"></div>
+        <div class="corner-defense top-left"></div>
+        <div class="corner-defense top-right"></div>
+        <div class="corner-defense bottom-left"></div>
+        <div class="corner-defense bottom-right"></div>
+        
+        <div class="titan-presence left"></div>
+        <div class="titan-presence right"></div>
+        <div class="titan-hand-enhanced left"></div>
+        <div class="titan-hand-enhanced right"></div>
+        
+        <div class="odm-particles" id="odmParticles"></div>
+        <div class="steam-container" id="steamContainer"></div>
+        <div class="lightning"></div>
+        
+        <div class="intro-content-master">
+            <div class="emblem-container">
+                <div class="emblem-glow"></div>
+                <div class="emblem-inner"></div>
+            </div>
+            <h1 class="intro-title-master">WALLS PROTECT</h1>
+            <p class="intro-subtitle-master">But they also cage us in</p>
+            <button class="enter-fortress-btn" onclick="enterFortress()">ENTER THE FORTRESS</button>
+        </div>
+    </div>
+
+    <!-- Section Intro Overlay -->
+    <div class="section-intro" id="sectionIntro">
+        <div class="section-intro-emblem">
+            <div class="emblem-inner" style="width: 100%; height: 100%;"></div>
+        </div>
+        <h2 class="section-intro-text" id="sectionIntroText">LOADING...</h2>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <a href="#" class="nav-logo" onclick="showPage('home')">AOT MASTERPIECE</a>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+            <li><a href="#" onclick="showPage('characters')">Characters</a></li>
+            <li><a href="#" onclick="showPage('timeline')">Timeline</a></li>
+            <li><a href="#" onclick="showPage('quiz')">Quiz</a></li>
+            <li><a href="#" onclick="showPage('love')">Love Story</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <section class="home-hero-enhanced">
+            <div class="hero-particles" id="heroParticles"></div>
+            <div class="wall-silhouette"></div>
+            <div class="odm-trails" id="odmTrails"></div>
+            
+            <div class="hero-content-enhanced">
+                <div class="hero-emblem-enhanced">
+                    <div class="emblem-glow"></div>
+                    <img src="https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg" alt="Wings of Freedom">
+                </div>
+                <h1 class="hero-title-enhanced">Shinzou wo Sasageyo</h1>
+                <p class="hero-subtitle-enhanced">DEDICATE YOUR HEARTS</p>
+                <div class="hero-buttons-enhanced">
+                    <button class="hero-btn-enhanced primary" onclick="showPage('characters')">EXPLORE LEGENDS</button>
+                    <button class="hero-btn-enhanced secondary" onclick="showPage('timeline')">WITNESS HISTORY</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section" style="padding: 120px 40px;">
+            <div class="section-header">
+                <span class="section-number">THE FINAL CHAPTER</span>
+                <h2 class="section-title">A Masterpiece Concluded</h2>
+                <p class="section-desc">Ten years of storytelling culminated in one of the most emotionally devastating and philosophically profound endings in anime history. This is our tribute to the story that changed everything.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Characters Page -->
+    <div class="page" id="characters">
+        <div class="section-header">
+            <span class="section-number">WALL MARIA</span>
+            <h2 class="section-title">The Warriors of Paradis</h2>
+            <p class="section-desc">Twenty-five souls who carried the weight of humanity's future. Each with their own dreams, fears, and sacrifices. Click to unveil their deepest truths.</p>
+        </div>
+        
+        <div class="characters-grid-enhanced" id="charactersGridEnhanced">
+            <!-- Characters populated by JS -->
+        </div>
+    </div>
+
+    <!-- Character Modal -->
+    <div class="modal-overlay-enhanced" id="characterModalEnhanced">
+        <div class="character-modal-enhanced">
+            <button class="modal-close-enhanced" onclick="closeModalEnhanced()">×</button>
+            <div class="modal-content-enhanced" id="modalContentEnhanced">
+                <!-- Content populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Page -->
+    <div class="page" id="timeline">
+        <div class="section-header">
+            <span class="section-number">CHRONICLES OF HUMANITY</span>
+            <h2 class="section-title">The Fall and Rise</h2>
+            <p class="section-desc">From the terror of the Colossal Titan to the silence after the Rumbling. Every moment that defined an era, meticulously preserved.</p>
+        </div>
+        
+        <div class="timeline-container-enhanced">
+            <div class="timeline-enhanced" id="timelineEnhanced">
+                <div class="timeline-line"></div>
+                <div class="timeline-progress" id="timelineProgress"></div>
+                <!-- Timeline items populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Page -->
+    <div class="page" id="quiz">
+        <div class="section-header">
+            <span class="section-number">TRAINING CORPS EXAMINATION</span>
+            <h2 class="section-title">Prove Your Worth</h2>
+            <p class="section-desc">Only those with true knowledge of the Three Walls may call themselves veterans. Earn EXP to unlock legendary themes.</p>
+        </div>
+
+        <div class="quiz-container-enhanced">
+            <div class="quiz-header-enhanced">
+                <div class="quiz-stats-enhanced">
+                    <div class="stat-box-enhanced">
+                        <div class="stat-label-enhanced">SCORE</div>
+                        <div class="stat-value-enhanced" id="scoreDisplayEnhanced">0</div>
+                    </div>
+                    <div class="stat-box-enhanced">
+                        <div class="stat-label-enhanced">EXPERIENCE</div>
+                        <div class="stat-value-enhanced exp-value-enhanced" id="expDisplayEnhanced">0</div>
+                    </div>
+                    <div class="stat-box-enhanced">
+                        <div class="stat-label-enhanced">STREAK</div>
+                        <div class="stat-value-enhanced streak-value-enhanced" id="streakDisplayEnhanced">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-card-enhanced quiz-theme-default" id="quizCardEnhanced">
+                <div class="question-number-enhanced" id="questionNumberEnhanced">QUESTION 1 OF 15</div>
+                <h3 class="question-text-enhanced" id="questionTextEnhanced">Loading question...</h3>
+                <div class="options-grid-enhanced" id="optionsGridEnhanced">
+                    <!-- Options populated by JS -->
+                </div>
+                <div class="result-message-enhanced" id="resultMessageEnhanced">
+                    <h4 class="result-title-enhanced" id="resultTitleEnhanced"></h4>
+                    <p class="exp-gained-enhanced" id="expGainedEnhanced"></p>
+                </div>
+            </div>
+
+            <div class="theme-shop-enhanced">
+                <h3>LEGENDARY THEMES</h3>
+                <div class="themes-grid-enhanced" id="themesGridEnhanced">
+                    <!-- Themes populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Story Page -->
+    <div class="page" id="love">
+        <section class="love-hero-enhanced">
+            <div class="love-bg-enhanced"></div>
+            <div class="love-overlay-enhanced"></div>
+            
+            <div class="hands-section-enhanced">
+                <div class="hands-container-enhanced" id="handsContainerEnhanced">
+                    <div class="connection-line"></div>
+                    <div class="real-hands-image"></div>
+                    <div class="hand-emotional left"></div>
+                    <div class="hand-emotional right"></div>
+                </div>
+                <h2 class="love-title-enhanced" id="loveTitleEnhanced">"See you later, Eren"</h2>
+                <p class="love-subtitle-enhanced" id="loveSubtitleEnhanced">A love that transcended time, walls, and even death itself. The story of Eren Yeager and Mikasa Ackerman — two souls bound by a red scarf and an unspoken promise.</p>
+            </div>
+        </section>
+
+        <div class="love-story-content-enhanced">
+            <div class="story-section-enhanced fade-in-enhanced">
+                <div class="story-image-enhanced">
+                    <img src="https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg" alt="The Red Scarf">
+                    <div class="story-image-overlay"></div>
+                </div>
+                <div class="story-text-enhanced">
+                    <h3>The Red Scarf</h3>
+                    <p>The world had taken everything from her. Her parents, her home, her innocence. In that frozen forest, Mikasa Ackerman was ready to surrender to the darkness. Then came a boy with eyes like fire and a heart that knew no fear.</p>
+                    <p>Eren Yeager didn't just save her life that day—he gave her a reason to live. When he wrapped that red scarf around her neck, he wasn't just protecting her from the cold. He was wrapping her in warmth, in family, in love she didn't know she was worthy of receiving.</p>
+                    <div class="quote-highlight-enhanced">"You're not alone anymore. You're family now."</div>
+                    <div class="story-meta">
+                        <span class="story-tag">Year 844</span>
+                        <span class="story-tag">Shiganshina District</span>
+                        <span class="story-tag">The Beginning</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-section-enhanced fade-in-enhanced">
+                <div class="story-image-enhanced">
+                    <img src="https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg" alt="Through Hell">
+                    <div class="story-image-overlay"></div>
+                </div>
+                <div class="story-text-enhanced">
+                    <h3>Through Hell and Back</h3>
+                    <p>They trained together, fought together, bled together. While others saw the monster in Eren, Mikasa saw only the boy who had given her everything. Every time he threw himself into danger, she was there—her blades flashing, her eyes never leaving his form.</p>
+                    <p>But love in their world was a luxury. Every goodbye could be permanent. Every "see you later" carried the weight of possible finality. And still, she followed him. Not out of blind devotion, but because he was her home.</p>
+                    <div class="quote-highlight-enhanced">"Eren, as long as you're with me, I can do anything. You're the reason I can fight. You're my strength."</div>
+                    <div class="story-meta">
+                        <span class="story-tag">104th Training Corps</span>
+                        <span class="story-tag">Scout Regiment</span>
+                        <span class="story-tag">Unwavering Devotion</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-section-enhanced fade-in-enhanced">
+                <div class="story-image-enhanced">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static.animecorner.me/e3c7819e263927e9858a1caea89aa0d17b2ead0e.jpg" alt="The Cabin">
+                    <div class="story-image-overlay"></div>
+                </div>
+                <div class="story-text-enhanced">
+                    <h3>The Dream That Couldn't Be</h3>
+                    <p>In the Paths, Eren showed her an alternative. Four years of peace in a cabin by the sea. No Titans, no war, no destiny—just them. Mikasa's heart broke in that moment because she understood: he had considered it. He had wanted it as much as she did.</p>
+                    <p>But Eren Yeager was never meant for quiet happiness. He was the man who had to move forward, even if it meant becoming the monster the world believed him to be. He chose hell so she could have a future, even if it was without him.</p>
+                    <div class="quote-highlight-enhanced">"I've always hated you, Mikasa. Because you're not family. You're something more. And I only have four years left to live."</div>
+                    <div class="story-meta">
+                        <span class="story-tag">The Paths</span>
+                        <span class="story-tag">Alternative Timeline</span>
+                        <span class="story-tag">What Could Have Been</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-section-enhanced fade-in-enhanced">
+                <div class="story-image-enhanced">
+                    <img src="https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg" alt="The Final Choice">
+                    <div class="story-image-overlay"></div>
+                </div>
+                <div class="story-text-enhanced">
+                    <h3>The Final Answer</h3>
+                    <p>On the back of the Founding Titan, as the world burned below, Mikasa made her choice. The scarf he gave her—the symbol of their bond—became the instrument of his salvation. She didn't save the world that day. She saved him from becoming the devil forever.</p>
+                    <p>As she removed his head from his Titan form, as she held him in her arms one final time, the cycle that began with a red scarf ended with a kiss. The boy who sought freedom at any cost found peace in the arms of the girl who loved him enough to let him go.</p>
+                    <div class="quote-highlight-enhanced">"Thank you, Eren. For wrapping this scarf around me. For being here with me. See you later..."</div>
+                    <div class="story-meta">
+                        <span class="story-tag">The Final Battle</span>
+                        <span class="story-tag">The Ultimate Sacrifice</span>
+                        <span class="story-tag">Eternal Love</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-section-enhanced fade-in-enhanced">
+                <div class="story-image-enhanced">
+                    <img src="https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg" alt="The Tree">
+                    <div class="story-image-overlay"></div>
+                </div>
+                <div class="story-text-enhanced">
+                    <h3>Beyond the Cycle</h3>
+                    <p>Years later, she returned to that tree. The tree where it all began. With her family, with her life that he had given his own to protect. She laid the worn red scarf at its roots—not as goodbye, but as thank you.</p>
+                    <p>And perhaps, in some distant Path, in some eternal loop of time, a boy with fire in his eyes is still wrapping that scarf around a girl's neck, saving her over and over again, for all eternity. Because some loves are not bound by life or death. Some loves simply are.</p>
+                    <div class="quote-highlight-enhanced">"I'll always be with you. Even after I'm gone. That's what family means, isn't it?"</div>
+                    <div class="story-meta">
+                        <span class="story-tag">Years Later</span>
+                        <span class="story-tag">The Tree</span>
+                        <span class="story-tag">Forever</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dedication Section -->
+            <div class="dedication-section fade-in-enhanced">
+                <div class="dedication-content">
+                    <span class="dedication-label">A Dedication from the Creator</span>
+                    <p class="dedication-quote">
+                        "To every soul who cried when the walls fell, who raged when truths were revealed, and who found peace in the final panel. This isn't just a story about Titans—it's about us. About the walls we build, the freedom we seek, and the love that outlives us all. This is a GOATED masterpiece, not because it's perfect, but because it dared to ask the hardest questions. Thank you, Isayama. Thank you, Eren. Thank you, Mikasa. And thank you, fellow soldier, for dedicating your heart."
+                    </p>
+                    <div class="dedication-author">
+                        — ABHI (KAKU) | Render
+                        <span>Created with love for the community that never stopped moving forward</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer-enhanced">
+        <div class="footer-content-enhanced">
+            <div class="footer-brand-enhanced">
+                <h3>AOT: The Final Masterpiece</h3>
+                <p>A comprehensive tribute to Hajime Isayama's magnum opus. This site is a labor of love, created to honor the story that taught us about the cost of freedom, the weight of choice, and the bonds that define us. Dedicated to all who dedicated their hearts.</p>
+            </div>
+            <div class="footer-links-enhanced">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('characters')">Characters</a></li>
+                    <li><a href="#" onclick="showPage('timeline')">Timeline</a></li>
+                    <li><a href="#" onclick="showPage('quiz')">Quiz</a></li>
+                    <li><a href="#" onclick="showPage('love')">Love Story</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-enhanced">
+                <h4>Themes</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('quiz')">Scout Regiment</a></li>
+                    <li><a href="#" onclick="showPage('quiz')">Titan Blood</a></li>
+                    <li><a href="#" onclick="showPage('quiz')">Royal Crown</a></li>
+                    <li><a href="#" onclick="showPage('quiz')">Ocean Freedom</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-enhanced">
+                <h4>Creator</h4>
+                <ul>
+                    <li><a href="#">ABHI (KAKU)</a></li>
+                    <li><a href="#">Render</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-enhanced">
+            <p>&copy; 2026 ABHI (KAKU) | Render. All rights reserved. Attack on Titan is property of Hajime Isayama & Kodansha.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Character Data - 25 Characters with REAL IMAGES
+        const charactersEnhanced = [
+            {
+                id: 1,
+                name: "Eren Yeager",
+                role: "The Attack Titan / The Founder",
+                faction: "Paradis Island",
+                titan: "Attack, Founding, War Hammer",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wikia.nocookie.net/0a3100f9f1eec5bc2c863d33bd58eb6fd9c6223f",
+                bio: "Born in Shiganshina District, Eren's life was defined by the day the Colossal Titan appeared. What began as simple revenge evolved into the most complex character study in modern anime. Eren wasn't a hero or a villain—he was a boy who loved freedom too much, who felt the weight of history too deeply, and who chose to become the monster the world needed to unite against. His Rumbling wasn't madness; it was the logical conclusion of a life spent caged. Yet beneath the god-like Titan forms and the genocide, he remained the boy who wrapped a scarf around a girl's neck and asked her to come home with him.",
+                quote: "I will keep moving forward. Until my enemies are destroyed. This is the story that I started.",
+                stats: { combat: "10/10", willpower: "∞", tragedy: "10/10" }
+            },
+            {
+                id: 2,
+                name: "Mikasa Ackerman",
+                role: "The Last Ackerman",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/static.animecorner.me/e3c7819e263927e9858a1caea89aa0d17b2ead0e.jpg",
+                bio: "The product of the Ackerman clan's awakening, Mikasa is quite simply the most lethal human being on Paradis Island. But her superhuman abilities pale in comparison to her humanity. Her love for Eren wasn't obsession—it was gratitude, transformed into devotion. The scarf he gave her became her identity, her armor, and ultimately, her weapon. When she killed him to save the world, she proved that her greatest strength wasn't her Ackerman blood—it was her ability to love enough to let go. The girl who once needed saving became the woman who saved the world by destroying her own heart.",
+                quote: "This world is cruel, but I still love you. Even if I sacrifice everything, I will protect you.",
+                stats: { combat: "11/10", loyalty: "∞", growth: "10/10" }
+            },
+            {
+                id: 3,
+                name: "Armin Arlert",
+                role: "The Colossal Titan / 15th Commander",
+                faction: "Paradis Island",
+                titan: "Colossal",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wikia.nocookie.net/bb7c8eb08fe93345b81043980e37b7eef49d7a4a",
+                bio: "The boy who dreamed of the sea grew into the man who had to choose between his best friend and the world. Armin's intelligence was always his defining trait, but it was his empathy that made him truly special. He inherited the Colossal Titan not because he was the strongest, but because he was willing to sacrifice himself for others. In the end, he became Commander not through ambition, but through understanding—understanding that peace requires talking to your enemies, even when every instinct screams for vengeance. The ocean he dreamed of as a child became the bridge he built as an adult.",
+                quote: "Someone who can't sacrifice anything can never change anything. To defeat a monster, you must be willing to throw aside your humanity.",
+                stats: { intelligence: "10/10", strategy: "10/10", empathy: "10/10" }
+            },
+            {
+                id: 4,
+                name: "Levi Ackerman",
+                role: "Captain / Humanity's Strongest Soldier",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg",
+                bio: "Born in the underground, raised by a killer, broken by loss—Levi's life was suffering distilled. Yet he chose to serve, to protect, to clean. His combat prowess is legendary, but it's his humanity that endures. He lost his entire squad, his mentor, his best friend, and his purpose, yet he kept fighting. Not for glory, not for revenge, but because it was his duty. The man who told Eren to choose whichever option he'd regret less was the same man who chose to kill his own mentor to save Armin. Levi Ackerman isn't humanity's strongest because of his Titan kills. He's strongest because he keeps standing up.",
+                quote: "Give up on your dreams and die. Lead me to hell, Eren. I don't know what the right choice is either.",
+                stats: { combat: "11/10", speed: "10/10", trauma: "∞" }
+            },
+            {
+                id: 5,
+                name: "Erwin Smith",
+                role: "13th Commander",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/rukminim2.flixcart.com/37b52480c6e658ea6499980f82ad159092e7d4d7.jpeg",
+                bio: "The devil who led demons. Erwin Smith carried the weight of humanity's hope while drowning in his own guilt. Every death under his command was a stone in his pocket, yet he smiled and charged forward. His suicide charge against the Beast Titan wasn't heroism—it was surrender. He finally got to die, to escape the nightmare of leadership, while giving Levi the chance to kill the Beast. His dream of knowing the truth died with him, sacrificed for the greater good. In the end, the man who questioned everything chose to trust his subordinate's choice.",
+                quote: "My soldiers do not buckle or yield when faced with the cruelty of this world! My soldiers rage! My soldiers scream! My soldiers fight!",
+                stats: { leadership: "10/10", charisma: "10/10", sacrifice: "∞" }
+            },
+            {
+                id: 6,
+                name: "Historia Reiss",
+                role: "The True Queen",
+                faction: "Paradis Island",
+                titan: "None (Formerly Founding Candidate)",
+                image: "https://kimi-web-img.moonshot.cn/img/cdnb.artstation.com/a8d730e039cb04f8baa3b9263beee2341235c425.jpg",
+                bio: "Krista Lenz was a mask—a saintly girl who wanted to be loved, created to hide Historia Reiss, the illegitimate daughter of a king. Her transformation from doormat to queen is one of the series' most powerful arcs. When she chose to defy her father, to not eat Eren and become a Titan, she chose to live for herself for the first time. 'I am Historia Reiss, the true ruler of these walls.' That declaration wasn't just political—it was personal. The girl who once apologized for existing became the woman who saved a nation by being honest about who she was.",
+                quote: "I don't want to be a god or a saint. I just want to be a person. I am Historia Reiss, and I live for myself now.",
+                stats: { growth: "10/10", compassion: "10/10", resolve: "9/10" }
+            },
+            {
+                id: 7,
+                name: "Zeke Yeager",
+                role: "The Beast Titan / War Chief",
+                faction: "Marley / Anti-Eldian",
+                titan: "Beast",
+                image: "https://kimi-web-img.moonshot.cn/img/jumpichiban.com/5dbc4cce34f246e5a04cdd9cc596f4538f2efd56.webp",
+                bio: "Eren's half-brother and the most dangerous man in Marley. Zeke's euthanasia plan—sterilizing all Eldians to end their suffering—was born from his own trauma. Betrayed by his parents, used by his grandparents, he concluded that existence itself was pain. His baseball, his perfect game, his Beast Titan's throwing precision—all masks for a man who wanted to save the world by ending his own people. In the Paths, he finally found peace not in death, but in understanding that life, despite its pain, was worth living. His final moments, helping Armin stop Eren, were his redemption.",
+                quote: "You were not born into this world just because your parents wanted you to be. You were born because we wanted you to save the world.",
+                stats: { intelligence: "9/10", throwing: "10/10", tragedy: "10/10" }
+            },
+            {
+                id: 8,
+                name: "Reiner Braun",
+                role: "The Armored Titan / Vice Chief",
+                faction: "Marley",
+                titan: "Armored",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wikia.nocookie.net/a5875d65ece877e4a92e1d48795d2bf691648630",
+                bio: "The warrior who broke the walls and broke himself. Reiner's dissociative identity—forgetting he was a warrior while living as a soldier—wasn't weakness. It was his mind protecting him from the horror of his actions. He wanted to be a hero, to be loved, to be good. Instead, he became a mass murderer who had to look his victims in the eye every day. His suicide attempt, his confession, his final stand against the Rumbling—Reiner's story is about a man who kept living despite believing he deserved death. The armored Titan's armor was his curse, but it was also his strength.",
+                quote: "I'm the same as you. I didn't have a choice. I was just a kid who didn't know anything, following orders. But that doesn't excuse what I did.",
+                stats: { endurance: "10/10", guilt: "∞", redemption: "9/10" }
+            },
+            {
+                id: 9,
+                name: "Annie Leonhart",
+                role: "The Female Titan",
+                faction: "Marley",
+                titan: "Female",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wikia.nocookie.net/9e97d61ca1240da38a55541f69a113d099aa2ef4",
+                bio: "Frozen in crystal for four years, Annie Leonhart slept while the world burned. Her combat skills were unmatched, her crystallization ability unique, but her greatest weapon was her isolation. She never let anyone in, not because she was cold, but because she was afraid. Afraid of attachment, afraid of loss, afraid of becoming like her father who only loved her when she was useful. When she finally emerged, she chose to help Armin stop the Rumbling—not for Marley, not for Paradis, but because she was tired of running. The girl who wanted to see her father one last time became a woman who chose her own path.",
+                quote: "I just want to go home. I'm tired of all of this. I'm tired of being a warrior. I'm tired of being alone.",
+                stats: { combat: "10/10", crystallization: "10/10", isolation: "10/10" }
+            },
+            {
+                id: 10,
+                name: "Hange Zoë",
+                role: "14th Commander",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/a6d0721bc1da8d57819614eed409112660c20222.JPG",
+                bio: "The mad scientist with a heart of gold. Hange's gender ambiguity was deliberate—a rejection of boxes in a world obsessed with categorization. Their curiosity about Titans wasn't academic; it was the hope that understanding could lead to peace. When they became Commander after Erwin's death, they carried that burden with characteristic eccentricity and unexpected wisdom. Their sacrifice—staying behind to hold off the Rumbling—was pure Hange: brilliant, brave, and utterly selfless. 'Keep moving forward' was their final command, given with a smile and a salute to the friends they'd lost.",
+                quote: "I want to know what Titans really are. That's why I've devoted my heart to this research! Curiosity is what makes us human!",
+                stats: { intelligence: "10/10", curiosity: "∞", bravery: "10/10" }
+            },
+            {
+                id: 11,
+                name: "Jean Kirstein",
+                role: "The Realist / Future Leader",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wikia.nocookie.net/054e8879a52f909ebf146c38812d250e3f7588b1",
+                bio: "The boy who wanted the easy life became the man who made the hard choices. Jean's arc is about growing up—accepting that the world isn't fair, that good people do bad things, and that leadership means choosing who lives and who dies. He could have been a Military Police officer, safe behind the walls. Instead, he followed Eren into hell and emerged as one of the most reliable leaders of the Scout Regiment. His final confrontation with Eren wasn't about revenge; it was about trying to save a friend who had gone too far. Jean Kirstein is proof that you don't need Titan powers to be a hero.",
+                quote: "I don't want to die. But more than that, I don't want my friends to die. If I have to become a monster to protect them, then so be it.",
+                stats: { leadership: "9/10", growth: "10/10", pragmatism: "10/10" }
+            },
+            {
+                id: 12,
+                name: "Sasha Blouse",
+                role: "Potato Girl / The Hunter",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/static0.cbrimages.com/9cc203f9c5f8712fd5590c0e543d3c7e218fa2cd.jpeg",
+                bio: "The girl from Dauper who loved potatoes more than protocol. Sasha was comic relief until she wasn't—until she saved a child from a Titan with nothing but a bow and arrow, until she died protecting that same child from a Marleyan bullet. Her death marked the end of innocence for the 104th. In a story about cycles of hatred, Sasha represented simple goodness: she hunted to feed people, she fought to protect friends, she ate because food was joy. Her father's words at her funeral—'Don't let her death be wasted'—became the moral compass for the entire final arc.",
+                quote: "Meat! It's been so long since I've had meat! If we retake the land, we can raise livestock again, right?",
+                stats: { accuracy: "10/10", appetite: "∞", heart: "10/10" }
+            },
+            {
+                id: 13,
+                name: "Connie Springer",
+                role: "The Loyal Friend",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg",
+                bio: "The recruit from Ragako whose entire village was turned into Titans. Connie's mother, still smiling in her Pure Titan form, represents the series' central horror: the monsters are us. His journey from comic relief to tragic figure is often overlooked, but it's essential. When he considered feeding Falco to his mother, he touched the same darkness that consumed Eren. But he chose differently. He chose to save Falco, to break the cycle, to be better. Connie Springer proves that you can lose everything and still choose kindness.",
+                quote: "I just want to save my mom. Is that so wrong? But... I can't do it. I can't sacrifice a kid. Mom wouldn't want that.",
+                stats: { loyalty: "10/10", speed: "9/10", loss: "∞" }
+            },
+            {
+                id: 14,
+                name: "Floch Forster",
+                role: "The Yeagerist Leader",
+                faction: "Paradis Island (Yeagerists)",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg",
+                bio: "The survivor of Erwin's suicide charge who became Eren's most devoted follower. Floch represents what happens when patriotism becomes fanaticism. He wasn't wrong about the world hating Eldians—he was wrong about the solution. His devotion to Eren was absolute because Eren represented strength in a world that had shown Floch only weakness. 'The only one who can save Eldia is Eren Yeager!' was his mantra, his religion, his reason for being. In the end, he died as he lived: screaming loyalty to a man who had already moved on.",
+                quote: "The Survey Corps is dead! The only one who can save Eldia is Eren Yeager! We will follow him to hell and back!",
+                stats: { devotion: "10/10", ruthlessness: "10/10", survival: "9/10" }
+            },
+            {
+                id: 15,
+                name: "Gabi Braun",
+                role: "The Warrior Candidate",
+                faction: "Marley",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg",
+                bio: "The prodigy who killed Sasha and inherited her sin. Gabi is Eren's mirror: a child soldier radicalized by propaganda, who saw her heroes exposed as monsters and her enemies revealed as people. Her journey from 'devils' to 'people just like us' is the story's thesis statement. When she chose to help stop the Rumbling, she wasn't betraying Marley—she was choosing humanity over hatred. Her friendship with Kaya, the girl whose mother she killed, represents the possibility of breaking cycles. Gabi Braun is proof that it's never too late to choose differently.",
+                quote: "I was wrong. Devils aren't born. They're made. And I... I was made into one. But I don't have to stay that way.",
+                stats: { marksmanship: "10/10", growth: "10/10", redemption: "9/10" }
+            },
+            {
+                id: 16,
+                name: "Pieck Finger",
+                role: "The Cart Titan",
+                faction: "Marley",
+                titan: "Cart",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg",
+                bio: "The strategist who stayed in her Titan form for months. Pieck's intelligence is matched only by her loyalty to her friends. Unlike other Warriors, she never lost sight of what she was fighting for: not glory, not duty, but the people she loved. Her Cart Titan, often mocked as weak, became the MVP of multiple battles through her tactical genius. When she chose to help stop Eren, it wasn't betrayal—it was choosing humanity over genocide. Pieck represents the middle path: neither devil nor saint, just a person trying to protect what matters.",
+                quote: "I've been in this form so long, I sometimes forget what it's like to walk on two legs. But I'll keep fighting. For my friends.",
+                stats: { intelligence: "9/10", endurance: "10/10", loyalty: "10/10" }
+            },
+            {
+                id: 17,
+                name: "Falco Grice",
+                role: "The Jaw Titan",
+                faction: "Marley",
+                titan: "Jaw",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg",
+                bio: "The boy who inherited the Jaw Titan by accident and chose to use it to save lives. Falco's innocence in a world of warriors is heartbreaking. He just wanted to protect Gabi, to fly like the birds he envied, to be free. When he gained the Jaw Titan's wings, it was both literal and metaphorical—he could finally fly, but at the cost of his humanity. His love for Gabi, pure and unwavering, gave him the strength to fight his own brother. Falco represents hope: the next generation choosing differently than their predecessors.",
+                quote: "I don't want to be a Warrior. I don't want to kill anyone. I just want to fly far away from here, with you, Gabi.",
+                stats: { purity: "10/10", determination: "9/10", flight: "10/10" }
+            },
+            {
+                id: 18,
+                name: "Ymir Fritz",
+                role: "The Founding Titan",
+                faction: "None",
+                titan: "All (Original)",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg",
+                bio: "The slave who became a god and remained a slave. Ymir's story is the tragedy that started everything. Used by the king, worshipped as a goddess, trapped in the Paths for 2,000 years—she waited for someone to free her. Not from the Titans, but from her love for a man who never loved her back. When Mikasa killed Eren, Ymir finally understood: love isn't submission. It's choice. Her smile as she dissolved the Titan powers was the first true expression of freedom in 2,000 years. The girl who fell into the tree finally climbed out.",
+                quote: "I was a slave to love. But you... you showed me that love can also mean letting go. Thank you, Mikasa.",
+                stats: { power: "∞", tragedy: "∞", freedom: "Finally" }
+            },
+            {
+                id: 19,
+                name: "Grisha Yeager",
+                role: "The Attack Titan",
+                faction: "Eldian Restorationists",
+                titan: "Attack",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg",
+                bio: "The doctor who became a revolutionary, then a monster, then a father. Grisha's life was defined by stolen time and inherited memories. He killed the Reiss family, stole the Founding Titan, and then begged Zeke to stop Eren—knowing he was the one who set Eren on that path. His love for Carla was genuine, his love for Zeke too little too late. Grisha represents the cycle of hatred: a victim who became a perpetrator, who tried to break the cycle but only perpetuated it. His final words to Eren—'You are free'—were both blessing and curse.",
+                quote: "You must avenge your mother. You must kill them all. But Zeke... please, stop Eren. I was wrong. I was so wrong.",
+                stats: { tragedy: "10/10", determination: "10/10", parenting: "2/10" }
+            },
+            {
+                id: 20,
+                name: "Ymir (Jaw Titan)",
+                role: "The Jaw Titan",
+                faction: "Paradis Island",
+                titan: "Jaw",
+                image: "https://kimi-web-img.moonshot.cn/img/storage.googleapis.com/12198a203a1dcd03e87f59f78319bb1c8af048ee.webp",
+                bio: "The nameless girl who stole a name and found purpose. Ymir's backstory—worshipped as a goddess, thrown off a cliff when the lie was exposed, turned into a Titan by the serum—mirrors the main Ymir's tragedy. But this Ymir chose differently. She chose to live for Historia, to protect her, to give her the strength to be herself. Her sacrifice—allowing herself to be eaten by Porco to save Historia—was the ultimate act of love. 'Live for yourself,' she told Historia, giving her the gift she never had. Two Ymirs, two paths, one lesson: freedom is choosing your own life.",
+                quote: "I have no right to tell you how to live. But Historia... live for yourself. Be the person you want to be, not the person they want you to be.",
+                stats: { sacrifice: "10/10", love: "10/10", identity: "10/10" }
+            },
+            {
+                id: 21,
+                name: "Bertholdt Hoover",
+                role: "The Colossal Titan",
+                faction: "Marley",
+                titan: "Colossal",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wikia.nocookie.net/35d5441ee9dc147c11ed92e599b42df08c64da2d",
+                bio: "The quiet boy who destroyed the world. Bertholdt's tragedy was his normality—he wasn't a fanatic like Annie or conflicted like Reiner. He was just a kid following orders, too afraid to question them. His Colossal Titan was the personification of his guilt: massive, destructive, and hollow. When he finally broke, when he told Armin he didn't deserve sympathy, it was the most honest moment of his life. 'I'm not the bad guy here,' he said, but he knew he was. His death—eaten by Armin—was mercy he didn't believe he deserved.",
+                quote: "I'm not the bad guy here. I'm just a soldier who followed orders. But... I know that doesn't excuse anything. I know I'm a monster.",
+                stats: { destruction: "10/10", guilt: "9/10", normalcy: "10/10" }
+            },
+            {
+                id: 22,
+                name: "Marco Bott",
+                role: "The Mediator",
+                faction: "Paradis Island",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg",
+                bio: "The boy who was too perceptive for his own good. Marco's death—eaten by Titans after Reiner and Annie removed his gear—was the moment the series shifted from 'humans vs Titans' to 'humans vs humans.' He saw through Reiner's mask, and that knowledge killed him. But Marco's legacy lived on in Jean, who inherited his dream of being a leader who could talk to anyone. Marco Bott represents the cost of truth in a world built on lies. He died because he understood people too well.",
+                quote: "You guys don't get along because you don't try to understand each other. We're all the same—humans who want to protect our homes.",
+                stats: { empathy: "10/10", perception: "10/10", tragedy: "10/10" }
+            },
+            {
+                id: 23,
+                name: "Kenny Ackerman",
+                role: "The Ripper",
+                faction: "Paradis Island (Formerly)",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg",
+                bio: "Levi's mentor and the man who killed over 100 MPs. Kenny was violence personified, but his final moments revealed a philosophical depth that shocked everyone. His obsession with Uri Reiss wasn't Stockholm syndrome—it was the closest a monster like him could get to love. 'Everyone's a slave to something,' he realized, dying in a gutter. His legacy wasn't the lives he took, but the lessons he gave Levi: about choice, about power, about what it means to be human. The Ripper died smiling, finally understanding the one thing he couldn't rip away: meaning.",
+                quote: "Everyone's a slave to something. Uri was a slave to his ideals. I'm a slave to the rush of the kill. What are you a slave to, Levi?",
+                stats: { combat: "9/10", philosophy: "10/10", brutality: "10/10" }
+            },
+            {
+                id: 24,
+                name: "Uri Reiss",
+                role: "The Former King",
+                faction: "Paradis Island",
+                titan: "Founding",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg",
+                bio: "The king who wanted to end the world but chose to build a chapel instead. Uri's encounter with Kenny changed both men—Kenny found purpose, Uri found forgiveness. As a holder of the Founding Titan, he knew the weight of the world's sins, and it broke him. But in his brokenness, he found compassion. 'We are all sinners,' he told Kenny, and in that moment, the king and the killer were equals. Uri represents the burden of knowledge: knowing everything means forgiving everything, including yourself.",
+                quote: "We are all sinners. We are all devils. But even devils can choose to build instead of destroy. Even devils can find grace.",
+                stats: { wisdom: "10/10", compassion: "10/10", burden: "∞" }
+            },
+            {
+                id: 25,
+                name: "Kiyomi Azumabito",
+                role: "The Ambassador",
+                faction: "Hizuru",
+                titan: "None",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg",
+                bio: "The representative of Hizuru and Mikasa's distant relative. Kiyomi represents realpolitik in a world of ideals. She helped Paradis not out of altruism, but because of the iceburst stone and the Ackerman clan. Yet her genuine respect for Mikasa and her horror at the Rumbling showed that even political animals have limits. When she chose to help evacuate civilians instead of securing resources, she proved that commerce and compassion aren't mutually exclusive. Kiyomi is the adult in a room of zealots—pragmatic, but not heartless.",
+                quote: "I came here for profit, yes. But I'm not a monster. I won't stand by while the world burns, not even for all the iceburst stone in Paradis.",
+                stats: { diplomacy: "10/10", pragmatism: "10/10", hidden_goodness: "8/10" }
+            }
+        ];
+
+        // Timeline Data
+        const timelineEnhanced = [
+            {
+                year: "743",
+                title: "The Great Titan War Ends",
+                description: "King Karl Fritz moves the Eldian Empire to Paradis Island, using the Founding Titan to create the Three Walls. He erases the memories of the Subjects of Ymir, creating a false history. The Tybur family and a few other noble houses are left behind in Marley to manage the mainland Eldians.",
+                impact: "The beginning of 2,000 years of lies.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "830",
+                title: "Grisha's Journey Begins",
+                description: "Grisha Yeager's sister Fay is killed by Marleyan authorities. This sparks his involvement with the Eldian Restorationists. He meets Dina Fritz, the last royal bloodline on the mainland, and they have a son named Zeke.",
+                impact: "The cycle of hatred claims its next generation.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            },
+            {
+                year: "832",
+                title: "Zeke's Betrayal",
+                description: "Young Zeke Yeager betrays his parents to the Marleyan authorities to save himself and his grandparents. Grisha is sent to Paradis Island to be transformed into a Pure Titan. However, he is saved by Eren Kruger, the Owl, who gives him the Attack Titan.",
+                impact: "The Attack Titan moves toward the future.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "835",
+                title: "Eren Yeager is Born",
+                description: "Grisha Yeager arrives in Wall Maria, settles in Shiganshina District, and starts a new family with Carla. Eren Yeager is born, inheriting his father's rage and his mother's kindness. He meets Armin and Mikasa, forming bonds that will define history.",
+                impact: "The boy who will shake the world takes his first breath.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            },
+            {
+                year: "844",
+                title: "Mikasa's Awakening",
+                description: "Mikasa's parents are murdered by human traffickers. Eren saves her and wraps his scarf around her neck, telling her she's family now. This trauma awakens her Ackerman powers. The bond between them is sealed in blood and wool.",
+                impact: "A red scarf becomes the symbol of salvation.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "845",
+                title: "The Fall of Wall Maria",
+                description: "The Colossal Titan and Armored Titan appear, breaching Wall Maria. Eren's mother is eaten before his eyes. Humanity loses 20% of its population overnight. Eren, Mikasa, and Armin become refugees, and Eren vows to exterminate every Titan.",
+                impact: "The day the world ended and the devil was born.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            },
+            {
+                year: "850",
+                title: "Battle of Trost District",
+                description: "Five years later, the Colossal Titan strikes again. Eren is eaten but transforms into the Attack Titan for the first time. With the help of his friends, he plugs the hole in the wall, securing humanity's first victory against the Titans. The Scout Regiment recognizes his potential.",
+                impact: "Humanity's first victory and first glimpse of hope.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "850",
+                title: "The 57th Expedition",
+                description: "The Scout Regiment ventures beyond the walls to reach Eren's basement. The Female Titan appears, decimating the formation. Annie Leonhart is revealed as the Female Titan and crystallizes herself to avoid interrogation. The mystery of the Titans deepens.",
+                impact: "The enemy is not just outside—it's among us.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            },
+            {
+                year: "850",
+                title: "Clash of the Titans",
+                description: "The Beast Titan appears, leading an army of Titans against Castle Utgard. Ymir reveals her Titan form and saves the recruits. Reiner and Bertholdt are exposed as the Armored and Colossal Titans. They kidnap Eren and Ymir, triggering a rescue mission.",
+                impact: "The warriors' masks finally fall.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "850",
+                title: "Return to Shiganshina",
+                description: "The Scout Regiment launches a suicide mission to retake Shiganshina and reach the basement. Commander Erwin Smith leads a final charge against the Beast Titan, sacrificing himself so Levi can strike. Armin defeats the Colossal Titan but is nearly killed. Levi chooses to save Armin over Erwin.",
+                impact: "The devil's death and the strategist's birth.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            },
+            {
+                year: "850",
+                title: "The Truth Revealed",
+                description: "The basement reveals the truth: they are not the last humans. The world is vast, and they are hated as 'Island Devils.' Grisha's journals expose 2,000 years of lies. The Scouts reach the ocean, but Eren realizes that freedom is further away than ever.",
+                impact: "The world expands, and hope contracts.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "851-853",
+                title: "The Marley Arc",
+                description: "Four years pass. Eren infiltrates Marley alone, attacking during the festival and killing Willy Tybur. The War Hammer Titan is introduced. Eren's actions force Paradis into war, but his true plan remains hidden even from his friends.",
+                impact: "The sheep becomes the wolf.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            },
+            {
+                year: "854",
+                title: "The Raid on Liberio",
+                description: "The Scout Regiment attacks Marley's military headquarters. Sasha is killed by Gabi Braun, marking the point of no return. Eren is imprisoned upon return to Paradis, but his followers—the Yeagerists—begin to consolidate power.",
+                impact: "Innocence dies with a potato girl.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "854",
+                title: "The Rumbling Begins",
+                description: "Eren breaks free, contacts Ymir Fritz through Zeke, and unleashes the Wall Titans. The Rumbling begins, marching across the earth to destroy all life beyond Paradis. The alliance forms—Scouts, Warriors, and Marleyans united against genocide.",
+                impact: "The end of the world begins.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            },
+            {
+                year: "854",
+                title: "The Battle of Heaven and Earth",
+                description: "On the back of the Founding Titan, the alliance makes their final stand. Past Titan shifters are summoned to fight. Armin reaches Eren through the Paths, but the choice falls to Mikasa. She kills Eren, stopping the Rumbling but breaking her own heart.",
+                impact: "Love defeats hatred, at the ultimate price.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/e549f19c47fabdb5ad63f72344a36a7b6584cebd.jpg"
+            },
+            {
+                year: "854",
+                title: "Aftermath and Peace",
+                description: "The Power of the Titans is gone. The world is saved but scarred. Paradis becomes a military state under the Yeagerists. The survivors become ambassadors for peace. Mikasa buries Eren under the tree where he slept as a child.",
+                impact: "The cycle ends, but the scars remain.",
+                image: "https://kimi-web-img.moonshot.cn/img/wallpapers-clan.com/de317c42d29bae6ce4efcc8df22859a03eaaad08.jpg"
+            }
+        ];
+
+        // Quiz Data
+        const quizEnhanced = [
+            {
+                question: "Who was the first Titan Shifter revealed in the series?",
+                options: ["Eren Yeager", "Annie Leonhart", "Reiner Braun", "Ymir"],
+                correct: 0,
+                exp: 100
+            },
+            {
+                question: "What is the name of the village where Connie Springer is from?",
+                options: ["Ragako", "Dauper", "Shiganshina", "Trost"],
+                correct: 0,
+                exp: 150
+            },
+            {
+                question: "Which Titan can crystallize its skin?",
+                options: ["Only the Female Titan", "Only the War Hammer Titan", "Both Female and War Hammer Titans", "All Titans"],
+                correct: 2,
+                exp: 200
+            },
+            {
+                question: "What does 'Shinzou wo Sasageyo' translate to?",
+                options: ["Fight for glory", "Dedicate your hearts", "Protect the walls", "Kill all Titans"],
+                correct: 1,
+                exp: 100
+            },
+            {
+                question: "Who is the current holder of the Beast Titan during the Marley Arc?",
+                options: ["Eren Yeager", "Zeke Yeager", "Tom Ksaver", "Grisha Yeager"],
+                correct: 1,
+                exp: 150
+            },
+            {
+                question: "What is the Founding Titan's true power?",
+                options: ["Control other Titans", "Alter Eldian bodies and memories", "Access the Paths", "All of the above"],
+                correct: 3,
+                exp: 250
+            },
+            {
+                question: "Which district was Eren's hometown?",
+                options: ["Trost District", "Shiganshina District", "Stohess District", "Ymir District"],
+                correct: 1,
+                exp: 100
+            },
+            {
+                question: "Who kills the Smiling Titan that ate Eren's mother?",
+                options: ["Eren Yeager", "Levi Ackerman", "Hange Zoë", "Eren's coordinate power"],
+                correct: 3,
+                exp: 200
+            },
+            {
+                question: "What is the name of the island where the story begins?",
+                options: ["Marley", "Paradis Island", "Liberio", "Hizuru"],
+                correct: 1,
+                exp: 100
+            },
+            {
+                question: "Who inherits the Colossal Titan after Bertholdt Hoover?",
+                options: ["Armin Arlert", "Reiner Braun", "Jean Kirstein", "Floch Forster"],
+                correct: 0,
+                exp: 150
+            },
+            {
+                question: "What is the name of the original Titan who started it all?",
+                options: ["Ymir Fritz", "Maria Fritz", "Rose Fritz", "Sina Fritz"],
+                correct: 0,
+                exp: 200
+            },
+            {
+                question: "Which Ackerman awakened their powers first in the series?",
+                options: ["Levi", "Mikasa", "Kenny", "Kuchel"],
+                correct: 1,
+                exp: 150
+            },
+            {
+                question: "What is the name of the tree where Eren is buried?",
+                options: ["The Tree of Life", "The Tree on the Hill", "The Great Tree", "The Tree of Freedom"],
+                correct: 1,
+                exp: 200
+            },
+            {
+                question: "Who was the 13th Commander of the Scout Regiment?",
+                options: ["Erwin Smith", "Keith Shadis", "Pixis", "Zachary"],
+                correct: 0,
+                exp: 150
+            },
+            {
+                question: "What percentage of humanity was lost when Wall Maria fell?",
+                options: ["10%", "20%", "30%", "40%"],
+                correct: 1,
+                exp: 100
+            }
+        ];
+
+        // Themes
+        const themesEnhanced = [
+            { 
+                id: 'default', 
+                name: 'Walls of Gold', 
+                price: 0, 
+                class: 'quiz-theme-default', 
+                owned: true, 
+                active: true,
+                desc: 'The classic defense theme'
+            },
+            { 
+                id: 'scout', 
+                name: 'Wings of Freedom', 
+                price: 500, 
+                class: 'quiz-theme-scout', 
+                owned: false, 
+                active: false,
+                desc: 'Green wings animation'
+            },
+            { 
+                id: 'titan', 
+                name: 'Titan Blood', 
+                price: 800, 
+                class: 'quiz-theme-titan', 
+                owned: false, 
+                active: false,
+                desc: 'Steam and rage effects'
+            },
+            { 
+                id: 'royal', 
+                name: 'Royal Crown', 
+                price: 1200, 
+                class: 'quiz-theme-royal', 
+                owned: false, 
+                active: false,
+                desc: 'Golden rotating crown'
+            },
+            { 
+                id: 'ocean', 
+                name: 'Ocean Freedom', 
+                price: 1500, 
+                class: 'quiz-theme-ocean', 
+                owned: false, 
+                active: false,
+                desc: 'Flowing wave animations'
+            },
+            { 
+                id: 'midnight', 
+                name: 'Midnight Sun', 
+                price: 2000, 
+                class: 'quiz-theme-midnight', 
+                owned: false, 
+                active: false,
+                desc: 'Twinkling star effects'
+            }
+        ];
+
+        // State
+        let currentQuestion = 0;
+        let score = 0;
+        let exp = 0;
+        let streak = 0;
+        let answered = false;
+        let currentTheme = 'default';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            initCharacters();
+            initTimeline();
+            initQuiz();
+            initThemes();
+            initScrollAnimations();
+            initLoveStory();
+        });
+
+        // Particle Systems
+        function initParticles() {
+            const odmContainer = document.getElementById('odmParticles');
+            for(let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'odm-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+                odmContainer.appendChild(particle);
+            }
+
+            const steamContainer = document.getElementById('steamContainer');
+            for(let i = 0; i < 5; i++) {
+                const steam = document.createElement('div');
+                steam.className = 'steam';
+                steam.style.left = Math.random() * 100 + '%';
+                steam.style.animationDelay = Math.random() * 10 + 's';
+                steam.style.animationDuration = (10 + Math.random() * 5) + 's';
+                steamContainer.appendChild(steam);
+            }
+
+            const heroContainer = document.getElementById('heroParticles');
+            for(let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'hero-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 5) + 's';
+                heroContainer.appendChild(particle);
+            }
+
+            const trailsContainer = document.getElementById('odmTrails');
+            for(let i = 0; i < 8; i++) {
+                const trail = document.createElement('div');
+                trail.className = 'odm-trail';
+                trail.style.top = Math.random() * 100 + '%';
+                trail.style.animationDelay = Math.random() * 3 + 's';
+                trailsContainer.appendChild(trail);
+            }
+        }
+
+        // Enter Site Function
+        function enterFortress() {
+            const intro = document.getElementById('masterIntro');
+            const nav = document.getElementById('mainNav');
+            
+            intro.classList.add('hidden');
+            nav.classList.add('visible');
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+            }, 1000);
+        }
+
+        // Section Intro Animation
+        function showSectionIntro(pageName, callback) {
+            const intro = document.getElementById('sectionIntro');
+            const text = document.getElementById('sectionIntroText');
+            
+            const titles = {
+                'home': 'RETURNING HOME',
+                'characters': 'THE WARRIORS',
+                'timeline': 'CHRONICLES',
+                'quiz': 'TRAINING EXAM',
+                'love': 'BEYOND WALLS'
+            };
+            
+            text.textContent = titles[pageName] || 'LOADING';
+            intro.classList.add('active');
+            
+            setTimeout(() => {
+                intro.classList.add('fade-out');
+                setTimeout(() => {
+                    intro.classList.remove('active', 'fade-out');
+                    if(callback) callback();
+                }, 800);
+            }, 1500);
+        }
+
+        // Navigation
+        function showPage(pageName) {
+            showSectionIntro(pageName, () => {
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                document.getElementById(pageName).classList.add('active');
+                
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                    if(link.textContent.toLowerCase().includes(pageName) || 
+                       (pageName === 'home' && link.textContent === 'Home')) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                window.scrollTo(0, 0);
+                
+                if(pageName === 'love') {
+                    setTimeout(() => {
+                        animateLoveHands();
+                    }, 500);
+                }
+            });
+        }
+
+        // Characters
+        function initCharacters() {
+            const grid = document.getElementById('charactersGridEnhanced');
+            grid.innerHTML = charactersEnhanced.map(char => `
+                <div class="character-card-enhanced" onclick="openCharacterModal(${char.id})">
+                    <div class="character-image-enhanced" style="background-image: url('${char.image}')"></div>
+                    <div class="character-overlay-enhanced">
+                        <span class="character-faction">${char.faction}</span>
+                        <h3 class="character-name-enhanced">${char.name}</h3>
+                        <p class="character-role-enhanced">${char.role}</p>
+                        <p class="character-quote-preview">"${char.quote.substring(0, 60)}..."</p>
+                        <button class="discover-btn-enhanced">UNVEIL TRUTH</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCharacterModal(id) {
+            const char = charactersEnhanced.find(c => c.id === id);
+            const modal = document.getElementById('characterModalEnhanced');
+            const content = document.getElementById('modalContentEnhanced');
+            
+            content.innerHTML = `
+                <div class="modal-image-section">
+                    <img src="${char.image}" alt="${char.name}" class="modal-image-enhanced">
+                    <div class="modal-image-overlay"></div>
+                    <span class="modal-faction-badge">${char.faction}</span>
+                </div>
+                <div class="modal-info-enhanced">
+                    <div class="modal-header">
+                        <h2 class="modal-name">${char.name}</h2>
+                        <h3 class="modal-role">${char.role}</h3>
+                        ${char.titan ? `<span class="modal-titan">Titan: ${char.titan}</span>` : ''}
+                    </div>
+                    <p class="modal-bio">${char.bio}</p>
+                    <div class="modal-quote-box">
+                        <p>"${char.quote}"</p>
+                    </div>
+                    <div class="modal-stats-enhanced">
+                        ${Object.entries(char.stats).map(([key, value]) => `
+                            <div class="stat-item-enhanced">
+                                <div class="stat-label-enhanced">${key.toUpperCase()}</div>
+                                <div class="stat-value-enhanced">${value}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModalEnhanced() {
+            const modal = document.getElementById('characterModalEnhanced');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Timeline
+        function initTimeline() {
+            const container = document.getElementById('timelineEnhanced');
+            const progress = document.getElementById('timelineProgress');
+            
+            timelineEnhanced.forEach((event, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item-enhanced fade-in-enhanced';
+                item.innerHTML = `
+                    <div class="timeline-node"></div>
+                    <div class="timeline-year-enhanced">Year ${event.year}</div>
+                    <div class="timeline-image-enhanced">
+                        <img src="${event.image}" alt="${event.title}">
+                    </div>
+                    <div class="timeline-content-enhanced">
+                        <h3>${event.title}</h3>
+                        <p>${event.description}</p>
+                        <div class="timeline-impact">${event.impact}</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+
+            window.addEventListener('scroll', () => {
+                const timeline = document.querySelector('.timeline-enhanced');
+                const rect = timeline.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                if(rect.top < windowHeight && rect.bottom > 0) {
+                    const scrolled = (windowHeight - rect.top) / (rect.height + windowHeight);
+                    progress.style.height = Math.min(scrolled * 100, 100) + '%';
+                }
+            });
+        }
+
+        // Quiz
+        function initQuiz() {
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if(currentQuestion >= quizEnhanced.length) {
+                showQuizComplete();
+                return;
+            }
+            
+            const q = quizEnhanced[currentQuestion];
+            document.getElementById('questionNumberEnhanced').textContent = `QUESTION ${currentQuestion + 1} OF ${quizEnhanced.length}`;
+            document.getElementById('questionTextEnhanced').textContent = q.question;
+            
+            const grid = document.getElementById('optionsGridEnhanced');
+            grid.innerHTML = q.options.map((opt, idx) => `
+                <button class="option-btn-enhanced" onclick="checkAnswer(${idx})" id="option-${idx}">
+                    <span class="option-letter">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+            
+            document.getElementById('resultMessageEnhanced').classList.remove('show');
+            answered = false;
+        }
+
+        function checkAnswer(selected) {
+            if(answered) return;
+            answered = true;
+            
+            const q = quizEnhanced[currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn-enhanced');
+            
+            buttons[selected].classList.add(selected === q.correct ? 'correct' : 'wrong');
+            buttons[q.correct].classList.add('correct');
+            
+            const resultMsg = document.getElementById('resultMessageEnhanced');
+            const resultTitle = document.getElementById('resultTitleEnhanced');
+            const expGained = document.getElementById('expGainedEnhanced');
+            
+            if(selected === q.correct) {
+                score += 10;
+                exp += q.exp;
+                streak++;
+                resultMsg.className = 'result-message-enhanced correct show';
+                resultTitle.textContent = 'EXCELLENT!';
+                expGained.textContent = `+${q.exp} EXP GAINED`;
+            } else {
+                streak = 0;
+                resultMsg.className = 'result-message-enhanced wrong show';
+                resultTitle.textContent = 'INCORRECT';
+                expGained.textContent = `Correct: ${q.options[q.correct]}`;
+            }
+            
+            updateStats();
+            
+            setTimeout(() => {
+                currentQuestion++;
+                renderQuestion();
+            }, 2500);
+        }
+
+        function updateStats() {
+            document.getElementById('scoreDisplayEnhanced').textContent = score;
+            document.getElementById('expDisplayEnhanced').textContent = exp;
+            document.getElementById('streakDisplayEnhanced').textContent = streak;
+        }
+
+        function showQuizComplete() {
+            const card = document.getElementById('quizCardEnhanced');
+            card.innerHTML = `
+                <div style="text-align: center; padding: 80px 40px;">
+                    <h2 style="font-family: Cinzel; color: var(--accent); font-size: 3rem; margin-bottom: 40px; text-shadow: 0 0 30px var(--accent);">EXAMINATION COMPLETE</h2>
+                    <div style="display: grid; gap: 20px; margin-bottom: 40px;">
+                        <p style="font-size: 1.5rem; color: var(--text);">Final Score: <span style="color: var(--accent); font-family: Cinzel; font-size: 2rem;">${score}/${quizEnhanced.length * 10}</span></p>
+                        <p style="font-size: 1.5rem; color: var(--text);">Total EXP: <span style="color: var(--exp); font-family: Cinzel; font-size: 2rem; text-shadow: 0 0 20px var(--exp);">${exp}</span></p>
+                        <p style="font-size: 1.5rem; color: var(--text);">Best Streak: <span style="color: var(--love); font-family: Cinzel; font-size: 2rem; text-shadow: 0 0 20px var(--love);">${streak}</span></p>
+                    </div>
+                    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 50px; font-style: italic;">
+                        ${score >= 120 ? 'Outstanding! You truly dedicate your heart!' : 
+                          score >= 80 ? 'Well done, soldier. You have proven your worth.' : 
+                          'Keep training. The world is cruel, but you can grow stronger.'}
+                    </p>
+                    <button class="discover-btn-enhanced" onclick="resetQuiz()" style="opacity: 1; transform: none; padding: 20px 50px; font-size: 1.1rem;">RETAKE EXAMINATION</button>
+                </div>
+            `;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            exp = 0;
+            streak = 0;
+            updateStats();
+            
+            const card = document.getElementById('quizCardEnhanced');
+            card.className = `quiz-card-enhanced ${themesEnhanced.find(t => t.active).class}`;
+            card.innerHTML = `
+                <div class="question-number-enhanced" id="questionNumberEnhanced">QUESTION 1 OF 15</div>
+                <h3 class="question-text-enhanced" id="questionTextEnhanced">Loading question...</h3>
+                <div class="options-grid-enhanced" id="optionsGridEnhanced"></div>
+                <div class="result-message-enhanced" id="resultMessageEnhanced">
+                    <h4 class="result-title-enhanced" id="resultTitleEnhanced"></h4>
+                    <p class="exp-gained-enhanced" id="expGainedEnhanced"></p>
+                </div>
+            `;
+            
+            renderQuestion();
+        }
+
+        // Themes
+        function initThemes() {
+            renderThemes();
+        }
+
+        function renderThemes() {
+            const grid = document.getElementById('themesGridEnhanced');
+            grid.innerHTML = themesEnhanced.map(theme => `
+                <div class="theme-item-enhanced ${theme.class} ${theme.owned ? 'owned' : ''} ${theme.active ? 'active' : ''} ${!theme.owned && exp < theme.price ? 'locked' : ''}" 
+                     onclick="${theme.owned || exp >= theme.price ? `buyTheme('${theme.id}')` : ''}">
+                    <div class="theme-preview" style="background: ${getThemeGradient(theme.id)}"></div>
+                    <div class="theme-name-enhanced">${theme.name}</div>
+                    <div class="theme-price-enhanced">${theme.owned ? (theme.active ? 'ACTIVE' : 'OWNED') : theme.price + ' EXP'}</div>
+                    <div class="theme-desc">${theme.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function getThemeGradient(themeId) {
+            const gradients = {
+                'default': 'linear-gradient(135deg, #d4af37, #b8941f)',
+                'scout': 'linear-gradient(135deg, #4a7c23, #2d5016)',
+                'titan': 'linear-gradient(135deg, #8b0000, #4a0000)',
+                'royal': 'linear-gradient(135deg, #ffd700, #d4af37)',
+                'ocean': 'linear-gradient(135deg, #00bfff, #006994)',
+                'midnight': 'linear-gradient(135deg, #9370db, #191970)'
+            };
+            return gradients[themeId] || gradients['default'];
+        }
+
+        function buyTheme(themeId) {
+            const theme = themesEnhanced.find(t => t.id === themeId);
+            
+            if(theme.owned) {
+                themesEnhanced.forEach(t => t.active = false);
+                theme.active = true;
+                currentTheme = themeId;
+                applyTheme(theme.class);
+                renderThemes();
+            } else if(exp >= theme.price) {
+                exp -= theme.price;
+                theme.owned = true;
+                theme.active = true;
+                themesEnhanced.forEach(t => t.active = false);
+                theme.active = true;
+                currentTheme = themeId;
+                updateStats();
+                applyTheme(theme.class);
+                renderThemes();
+            }
+        }
+
+        function applyTheme(themeClass) {
+            const card = document.getElementById('quizCardEnhanced');
+            card.className = `quiz-card-enhanced ${themeClass}`;
+        }
+
+        // Love Story Animation - ENHANCED WITH REAL IMAGE
+        function initLoveStory() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        if(entry.target.id === 'loveTitleEnhanced') {
+                            entry.target.classList.add('visible');
+                        } else if(entry.target.id === 'loveSubtitleEnhanced') {
+                            setTimeout(() => entry.target.classList.add('visible'), 500);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            observer.observe(document.getElementById('loveTitleEnhanced'));
+            observer.observe(document.getElementById('loveSubtitleEnhanced'));
+        }
+
+        function animateLoveHands() {
+            const container = document.getElementById('handsContainerEnhanced');
+            
+            container.className = 'hands-container-enhanced';
+            
+            // Phase 1: Animated hands approaching
+            setTimeout(() => container.classList.add('yearning'), 500);
+            setTimeout(() => container.classList.add('reaching'), 2000);
+            setTimeout(() => container.classList.add('almost'), 4000);
+            
+            // Phase 2: Touch and reveal real image
+            setTimeout(() => {
+                container.classList.add('touching');
+                container.classList.add('show-real');
+            }, 6000);
+        }
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-enhanced, .timeline-item-enhanced').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Close modal on outside click
+        document.getElementById('characterModalEnhanced').addEventListener('click', (e) => {
+            if(e.target.id === 'characterModalEnhanced') {
+                closeModalEnhanced();
+            }
+        });
+    </script>
+</body>
+</html>
